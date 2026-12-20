@@ -92,6 +92,9 @@ omni-trust-site/
 ├─ style.css           视觉系统 / 片头 / 交互组件 / 虚拟体验 / End Card / 响应式
 ├─ app.js              状态机 / WebGL / Canvas FX / Web Audio / 光标 / 试闸门 / 验证实验台 / 虚拟体验
 ├─ assets/omni/        5 张真实 OMNI 截图（agents / approval / tasks / digest / chat）
+├─ CNAME               自定义域名（aetherj.xin）
+├─ 404.html            自定义 404 页（GitHub Pages 自动使用）
+├─ sitemap.xml / robots.txt / .nojekyll
 ├─ README.md           本文件
 └─ screenshots/        实测截图（d-v4-* 桌面 1440×900；m-v4-* 移动 390×844）
 ```
@@ -101,9 +104,27 @@ omni-trust-site/
 ```bash
 # 方式一：直接双击 index.html（file:// 可运行，无构建）
 # 方式二：本地服务
-cd omni-trust-site && python -m http.server 8080   # http://localhost:8080
-# 方式三：GitHub Pages：推到仓库 → Settings → Pages → 分支根目录
+python -m http.server 8080   # http://localhost:8080
+# 方式三：线上（已配置好）：https://aetherj.xin/ —— git push origin main 即自动发布
 ```
+
+### 后续更新（不烦）
+
+**这个文件夹本身就是线上仓库**（`git remote` 指向 `jiangyilun666/jiangyilun666.github.io`），没有构建步骤、没有依赖安装、没有 CI 配置要维护：改完 → 推送 `main` → 约 1 分钟自动上线，HTTPS 证书自动续期。
+
+| 你想改什么 | 怎么做 | 耗时 |
+| --- | --- | --- |
+| 改文案 / 数字 / 链接 | 在 GitHub 网页打开 `index.html`（或 `README.md`）→ 铅笔图标 → 改 → **Commit changes** | 约 1 分钟上线 |
+| 改样式 / 交互 / 内容结构 | 本地改 `index.html` / `style.css` / `app.js` → 双击 `index.html` 预览 → `git add -A && git commit -m "..." && git push` | 约 1 分钟上线 |
+| 不想碰代码 | 直接把要改的内容告诉 AI（例如「把 7.2s 改成 8s」「加一节 XX」），让 AI 改并推送 | 0 操作 |
+| 更新截图 | 替换 `screenshots/` 里的 PNG（或加新图），push 即可 | 约 1 分钟上线 |
+
+**只要记住 3 件事**：
+1. **不要删除 `CNAME` 文件**（内容 `aetherj.xin`）——自定义域名靠它；`sitemap.xml` / `robots.txt` / `.nojekyll` 同理留着即可。
+2. 图片放 `assets/` 或 `screenshots/`，用相对路径引用（例如 `assets/omni/agents.png`）；不要引用外链资源，站点才能离线打开。
+3. 推送前可选的 10 秒自检：`node --check app.js` + 浏览器打开 `index.html` 点一遍（Gate → 片头 → 试闸门 → 试 OMNI → 结尾名片）。
+
+> 目录里的 `404.html` 是自定义 404 页（GitHub Pages 自动使用）；`screenshots/`、`README.md` 不会影响站点运行，只是文档与归档。
 
 ### 调整入口
 
