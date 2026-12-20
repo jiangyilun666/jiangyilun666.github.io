@@ -7,7 +7,7 @@
 >
 > 本仓库即 GitHub Pages 站点源文件：`index.html` / `style.css` / `app.js` / `assets/`；推送到 `main` 后 Pages 自动重新发布。
 
-> **相关 Demo**：MCP 工具投毒检测（在线审计台）→ <https://aetherj.xin/mcp-audit/>　·　仓库 <https://github.com/jiangyilun666/mcp-tool-poisoning-audit>
+> **相关 Demo**：MCP 工具投毒检测（在线审计台）→ <https://aetherj.xin/mcp-tool-poisoning-audit/>　·　仓库 <https://github.com/jiangyilun666/mcp-tool-poisoning-audit>
 >
 > 开发者：Aether_J　·　抖音号：78360838791　·　GitHub：[github.com/jiangyilun666](https://github.com/jiangyilun666)
 
