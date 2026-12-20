@@ -1298,3 +1298,7 @@ button.t-chip { font: inherit; color: inherit; width: 100%; display: block; font
 /* v4 demo approval header: keep pill on one line */
 .ap-alert { align-items: flex-start; flex-wrap: wrap; }
 .ap-alert i { white-space: nowrap; flex: 0 0 auto; margin-top: 1px; }
+
+/* v4.1: cross-link to MCP poisoning audit demo */
+.nav-links a.nav-ext { color: #ffd9a3; }
+.nav-links a.nav-ext:hover { color: #fff; }
