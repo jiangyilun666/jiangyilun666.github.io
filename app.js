@@ -102,16 +102,40 @@ window.addEventListener('scroll', () => {
   targetY = window.scrollY;
   currentY = window.scrollY;
 }, { passive: true });
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', (e) => {
-    const id = a.getAttribute('href').slice(1);
-    const el = document.getElementById(id);
-    if (!el) return;
-    e.preventDefault();
-    if (mode !== 'home') { enterHome(); }
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    targetY = clamp(top, 0, maxScroll());
-  });
+/* one delegated handler so anchors rendered later (v5 site-v5.js) work too */
+let jumpSeq = 0;
+function jumpToSection(id) {
+  const el = document.getElementById(id);
+  if (!el) return false;
+  if (mode !== 'home') { enterHome(); }
+  const top = el.getBoundingClientRect().top + window.scrollY;
+  targetY = clamp(top, 0, maxScroll());
+  // Lazy images / reveal changes above the target can shift the page while we glide
+  // (especially on mobile). Keep re-anchoring until the element has stayed aligned,
+  // unless the user takes over (wheel / touch / pointer / keys) or the jump is replaced.
+  const seq = ++jumpSeq;
+  let tries = 0, stable = 0;
+  (function settle() {
+    if (seq !== jumpSeq || mode !== 'home' || tries++ > 22) return;
+    const rect = el.getBoundingClientRect();
+    const t = rect.top + window.scrollY;
+    if (Math.abs(t - targetY) > 1) { targetY = clamp(t, 0, maxScroll()); stable = 0; }
+    if (Math.abs(rect.top) <= 2) stable += 1; else stable = 0;
+    if (stable >= 3) return;
+    setTimeout(settle, 320);
+  })();
+  return true;
+}
+window.__omniJump = jumpToSection;
+['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, () => { jumpSeq++; }, { passive: true, capture: true }));
+document.addEventListener('click', (e) => {
+  const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+  if (!a) return;
+  const id = a.getAttribute('href').slice(1);
+  if (!id) return;
+  if (!document.getElementById(id)) return;
+  e.preventDefault();
+  jumpToSection(id);
 });
 
 /* ============================================================

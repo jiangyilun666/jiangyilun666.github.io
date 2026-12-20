@@ -3,18 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>OMNI × ATS — Trust, Engineered. · 试 OMNI 虚拟体验</title>
-<meta name="description" content="ATS V1 与 OMNI：为 AI Agent 而生的开源信任基础设施。语义契约、供应链审计、进程内沙箱、结算托管、九层策略闸门、可离线验证的动作回执与统一证据链。开发者 Aether_J。" />
+<title>OMNI × ATS — Trust, Engineered. · v5 开源透明档案</title>
+<meta name="description" content="ATS V1 与 OMNI × TrustGate：为 AI Agent 而生的开源信任基础设施。v5 开源透明档案：数据复验面板、Devlog、Changelog、Roadmap、项目矩阵、架构图、诚实对比、威胁模型、FAQ 与联系方式——每个数字都能点开复验。" />
 <meta name="theme-color" content="#000000" />
-<meta property="og:title" content="OMNI × ATS — Trust, Engineered." />
-<meta property="og:description" content="ATS V1 与 OMNI：开源信任基础设施。7 秒电影片头 · 交互闸门 · 可验证证据链。开发者 Aether_J。" />
+<meta property="og:title" content="OMNI × ATS — Trust, Engineered. · v5 开源透明档案" />
+<meta property="og:description" content="开源信任基础设施 v5：数据复验 · Devlog · Changelog · Roadmap · 项目矩阵 · 威胁模型 · FAQ。每个数字都能点开复验。开发者 Aether_J。" />
 <meta property="og:type" content="website" />
 <link rel="canonical" href="https://aetherj.xin/" />
 <meta property="og:url" content="https://aetherj.xin/" />
 <meta property="og:site_name" content="OMNI × ATS — Trust, Engineered." />
 <meta property="og:locale" content="zh_CN" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23dff7ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffd9a3'/%3E%3C/svg%3E" />
+<link rel="alternate" type="application/rss+xml" title="Trust OS · Devlog &amp; Changelog" href="https://aetherj.xin/feed.xml" />
 <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="v5.css" />
 </head>
 <body class="gate-active">
 <a class="skip-link" href="#hero">跳到正文</a>
@@ -32,7 +34,7 @@
   <div class="gate" id="gate">
     <div class="gate-top">
       <span class="gate-brand">AETHER_J&nbsp;&nbsp;<i></i>&nbsp;&nbsp;OPEN SOURCE</span>
-      <span class="gate-right"><span class="gate-meta">TRUST INFRASTRUCTURE&nbsp;&nbsp;·&nbsp;&nbsp;2026&nbsp;&nbsp;·&nbsp;&nbsp;V4</span><button type="button" class="snd-btn" id="soundGate" aria-pressed="true" title="合成片头音效">♪ 声音 开</button><button type="button" class="fs-btn" id="fsGate" title="全屏观看">⛶ 全屏</button></span>
+      <span class="gate-right"><span class="gate-meta">TRUST INFRASTRUCTURE&nbsp;&nbsp;·&nbsp;&nbsp;2026&nbsp;&nbsp;·&nbsp;&nbsp;V5</span><button type="button" class="snd-btn" id="soundGate" aria-pressed="true" title="合成片头音效">♪ 声音 开</button><button type="button" class="fs-btn" id="fsGate" title="全屏观看">⛶ 全屏</button></span>
     </div>
     <div class="gate-core">
       <div class="gate-halo" aria-hidden="true"></div>
@@ -167,18 +169,22 @@
 </div>
 
 <!-- 章节指示器 -->
-<div class="sec-nav">
-  <a href="#hero" data-sec="hero" aria-label="Hero"></a>
-  <a href="#problem" data-sec="problem" aria-label="Problem"></a>
-  <a href="#ats" data-sec="ats" aria-label="ATS"></a>
-  <a href="#omni" data-sec="omni" aria-label="OMNI"></a>
-  <a href="#omni-demo" data-sec="omni-demo" aria-label="Try OMNI"></a>
-  <a href="#primitives" data-sec="primitives" aria-label="Trust OS"></a>
-  <a href="#playground" data-sec="playground" aria-label="Try the Gate"></a>
-  <a href="#chain" data-sec="chain" aria-label="Evidence Chain"></a>
-  <a href="#verification" data-sec="verification" aria-label="Verification"></a>
-  <a href="#honest" data-sec="honest" aria-label="Honest"></a>
-  <a href="#cta" data-sec="cta" aria-label="Credits"></a>
+<div class="sec-nav" role="navigation" aria-label="章节轨">
+  <a href="#hero" data-sec="hero" data-label="开头"></a>
+  <a href="#problem" data-sec="problem" data-label="01 问题"></a>
+  <a href="#ats" data-sec="ats" data-label="02 ATS"></a>
+  <a href="#omni" data-sec="omni" data-label="03 OMNI"></a>
+  <a href="#omni-demo" data-sec="omni-demo" data-label="04 试 OMNI"></a>
+  <a href="#primitives" data-sec="primitives" data-label="05 Trust OS"></a>
+  <a href="#playground" data-sec="playground" data-label="06 试闸门"></a>
+  <a href="#chain" data-sec="chain" data-label="07 证据链"></a>
+  <a href="#verification" data-sec="verification" data-label="08 验证"></a>
+  <a href="#honest" data-sec="honest" data-label="09 诚实边界"></a>
+  <a href="#build" class="sec-rail-act" data-rail="1" data-label="ACT I · 证据与数字"></a>
+  <a href="#act-build" class="sec-rail-act" data-rail="2" data-label="ACT II · 进程透明"></a>
+  <a href="#act-how" class="sec-rail-act" data-rail="3" data-label="ACT III · 使用与判断"></a>
+  <a href="#act-community" class="sec-rail-act" data-rail="4" data-label="ACT IV · 社区与支持"></a>
+  <a href="#cta" data-sec="cta" data-label="30 End Card"></a>
 </div>
 
 <!-- 导航 -->
@@ -191,14 +197,58 @@
       <a href="#omni-demo" data-sec="omni-demo">试 OMNI</a>
       <a href="https://aetherj.xin/trustgate/" class="nav-ext" target="_blank" rel="noopener">TrustGate ↗</a>
       <a href="https://aetherj.xin/mcp-tool-poisoning-audit/" class="nav-ext" target="_blank" rel="noopener">MCP 审计 ↗</a>
-      <a href="#primitives" data-sec="primitives">Trust OS</a>
-      <a href="#playground" data-sec="playground">试闸门</a>
-      <a href="#chain" data-sec="chain">证据链</a>
-      <a href="#verification" data-sec="verification">验证</a>
-      <a href="#honest" data-sec="honest">诚实边界</a>
+      <div class="nav-more">
+        <button type="button" class="nav-more-btn" id="navMoreBtn" aria-expanded="false" aria-controls="megaMenu">透明 <i aria-hidden="true">▾</i></button>
+        <div class="mega" id="megaMenu">
+          <div class="mega-head"><span class="mega-k">CHAPTER II · BUILD IN PUBLIC</span><a href="#build" class="mega-all">四幕总览 →</a></div>
+          <div class="mega-cols">
+            <div class="mega-col"><span class="mega-col-k">证据与数字</span>
+              <a href="#numbers">数据墙 <em>数字不是修辞</em></a>
+              <a href="#reverify">数据复验 <em>点此复验</em></a>
+              <a href="#projects">项目矩阵 <em>14 个仓库</em></a>
+              <a href="#build">ACT I 开场 <em>Build in Public</em></a>
+            </div>
+            <div class="mega-col"><span class="mega-col-k">进程透明</span>
+              <a href="#devlog">Devlog <em>还在做</em></a>
+              <a href="#changelog">Changelog <em>发布了什么</em></a>
+              <a href="#roadmap">Roadmap <em>已做 / 在做 / 想做</em></a>
+              <a href="#act-build">ACT II 开场 <em>Still Building</em></a>
+            </div>
+            <div class="mega-col"><span class="mega-col-k">使用与判断</span>
+              <a href="#architecture">架构图 <em>它坐在哪</em></a>
+              <a href="#compare">诚实对比 <em>何时不该用</em></a>
+              <a href="#use-cases">谁该用 <em>4 类角色</em></a>
+              <a href="#quickstart">5 分钟上手 <em>可复制命令</em></a>
+              <a href="#security-model">威胁模型 <em>能挡 / 挡不住</em></a>
+            </div>
+            <div class="mega-col"><span class="mega-col-k">社区与支持</span>
+              <a href="#glossary">术语表 <em>13 个词</em></a>
+              <a href="#faq">FAQ <em>8 个问题</em></a>
+              <a href="#contact">联系与反馈 <em>公开邮箱</em></a>
+              <a href="#support">支持与赞助 <em>申请中</em></a>
+              <a href="#contributing">参与 / 许可 <em>怎么帮</em></a>
+            </div>
+          </div>
+          <div class="mega-foot"><span>旧章节</span><a href="#primitives">Trust OS</a><a href="#playground">试闸门</a><a href="#chain">证据链</a><a href="#verification">验证</a><a href="#honest">诚实边界</a><span class="mega-rss"><a href="feed.xml" target="_blank" rel="noopener">RSS ↗</a></span></div>
+        </div>
+      </div>
     </div>
+    <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="v5Toc">目录 <i aria-hidden="true">☰</i></button>
     <a class="nav-cta" href="https://github.com/jiangyilun666" target="_blank" rel="noopener">GitHub</a>
   </nav>
+</div>
+
+<!-- v5 移动端目录（JS 填充） -->
+<div class="v5-toc" id="v5Toc" hidden>
+  <div class="v5-toc-backdrop" data-toc-close></div>
+  <div class="v5-toc-panel" role="dialog" aria-modal="true" aria-label="全站目录">
+    <div class="v5-toc-head">
+      <div><span class="v5-toc-k">CONTENTS · 全站目录</span><b>30 个区块 · 四幕 + 主叙事</b></div>
+      <button type="button" class="v5-toc-close" id="tocClose" aria-label="关闭目录">✕</button>
+    </div>
+    <div class="v5-toc-body" id="v5TocBody"></div>
+    <div class="v5-toc-foot"><a href="feed.xml" target="_blank" rel="noopener">RSS ↗</a><span>·</span><a href="#reverify">数据复验</a><span>·</span><a href="#contact">联系</a><span>·</span><span>ESC 关闭</span></div>
+  </div>
 </div>
 
 <main>
@@ -911,12 +961,603 @@
     </div>
   </section>
 
-  <!-- ============ 10 CTA / 名片 ============ -->
+  <!-- ============================================================
+       CHAPTER II — BUILD IN PUBLIC (v5)
+       10 BUILD · 11 NUMBERS · 12 REVERIFY · 13 PROJECTS
+       ============================================================ -->
+  <section class="v5-act v5-act-1" id="build" data-act="1" aria-labelledby="v5Act1Title">
+    <div class="v5-act-bg" aria-hidden="true"><i class="v5-act-glow"></i><span class="v5-act-ghost">01</span></div>
+    <div class="v5-wrap">
+      <div class="v5-act-top v5-reveal"><span class="v5-act-tag">ACT I · CHAPTER II</span><span class="v5-act-kicker">BUILD IN PUBLIC</span><span class="v5-act-range">CH. 10 — 13</span></div>
+      <div class="v5-act-head">
+        <div class="v5-act-title" id="v5Act1Title">
+          <span class="v5-mask"><span>发布不是终点。</span></span>
+          <span class="v5-mask" style="--d:.12s"><span class="v5-silver">还在做，才算数。</span></span>
+        </div>
+        <p class="v5-act-lead v5-reveal" style="--d:.22s">赞助者最怕项目死了，用户最怕承诺没人兑现。这里把「还在做」变成可查的东西：能点开复验的数字、能筛的仓库、能追的日志与计划。先看数字，再自己复验。</p>
+      </div>
+      <div class="v5-act-index">
+        <a class="v5-act-link v5-reveal" style="--d:.08s" href="#numbers"><span class="v5-act-no">11</span><b>数据墙</b><em>数字不是修辞</em><i>→</i></a>
+        <a class="v5-act-link v5-reveal" style="--d:.16s" href="#reverify"><span class="v5-act-no">12</span><b>数据复验</b><em>别信数字，自己点一下</em><i>→</i></a>
+        <a class="v5-act-link v5-reveal" style="--d:.24s" href="#projects"><span class="v5-act-no">13</span><b>项目矩阵</b><em>14 个公开仓库与 Demo</em><i>→</i></a>
+      </div>
+      <div class="v5-act-foot v5-reveal" style="--d:.3s">
+        <a href="#numbers">往下：先看数字，再自己复验 ↓</a>
+        <a href="#act-build">下一幕：STILL BUILDING →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-light" id="numbers" aria-labelledby="v5NumbersTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">11 — NUMBERS · 数据墙</div>
+        <h2 class="v5-h2" id="v5NumbersTitle">
+          <span class="v5-mask"><span>数字不是修辞。</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">每一个都能点开复验。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">下面的数字来自各仓库当前状态（口径：2026-12-20）。它们不是基准测试、不是第三方审计，而是「跑一下就能对上」的记录。点每个数字下方的入口，跳到对应复验项、CI 或仓库。</p>
+      </header>
+      <div class="v5-wall" id="wallGrid"></div>
+      <div class="v5-wall-foot v5-reveal">
+        <p><b>口径说明：</b>「tests」= pytest / node:test 的通过用例数；「assertions」= 断言检查数（与 tests 不同，不混加）；ATS 另有 2 项 skipped；OMNI 有 10 项凭据门控跳过；agent-deal 覆盖率本轮未重测。</p>
+        <div class="v5-inline-links">
+          <a class="v5-btn v5-btn-solid" href="#reverify">进复验面板 →</a>
+          <a class="v5-btn v5-btn-ghost" href="#projects">看项目矩阵 →</a>
+          <a class="v5-btn v5-btn-ghost" href="feed.xml">RSS 订阅 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-dark" id="reverify" aria-labelledby="v5ReverifyTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">12 — REVERIFY · 数据复验面板</div>
+        <h2 class="v5-h2" id="v5ReverifyTitle">
+          <span class="v5-mask"><span>别信数字。</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">自己点一下。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">这里不假装「网页自己会跑测试」。复验 = 点开对应仓库的 <b>GitHub Actions</b> 看最近一次运行，或复制同一条命令在本地重跑。每张卡片都标明是「README / CI 记录值」还是「本机实测输出」，并给出原始文件。</p>
+      </header>
+      <div class="v5-claim-bar">
+        <div class="v5-chips" id="claimFilters" role="group" aria-label="按类别筛选复验项"></div>
+        <span class="v5-claim-hint">点卡片 → 切换下方终端 · 「点此复验」= 打开真实 CI / 结果</span>
+      </div>
+      <div class="v5-claim-grid" id="claimGrid"></div>
+      <div class="v5-terminal" id="claimTerminal" aria-label="复验终端">
+        <div class="v5-term-head">
+          <span class="v5-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="v5-term-title" id="claimTerminalTitle">REPRODUCE</span>
+          <span class="v5-term-tag" id="claimTerminalTag">—</span>
+          <span class="v5-term-actions">
+            <button type="button" class="v5-mini" id="claimSkip">跳过动画</button>
+            <button type="button" class="v5-mini" id="claimCopy">复制命令</button>
+            <a class="v5-mini v5-mini-go" id="claimOpen" href="#reverify" target="_blank" rel="noopener">点此复验 ↗</a>
+          </span>
+        </div>
+        <pre class="v5-term-body" id="claimTerminalBody" aria-live="off"></pre>
+        <div class="v5-term-foot" id="claimTerminalFoot"></div>
+      </div>
+      <p class="v5-note v5-reveal">说明：本页面是静态站，不运行代码、不做测试；「复验」= 你亲手打开 CI 记录或本地运行同一条命令。所有终端输出都标了来源；不是我们替你按下的「通过」。<a href="#faq">口径有疑问？看 FAQ →</a></p>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-light" id="projects" aria-labelledby="v5ProjectsTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">13 — PROJECTS · 项目矩阵</div>
+        <h2 class="v5-h2" id="v5ProjectsTitle">
+          <span class="v5-mask"><span>14 个公开仓库，</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">各做一件事。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">按职责拆分、可单独采用，不强迫全栈引入。筛选看看每一块负责什么、版本与测试数字是多少、许可证是什么；点名字进仓库。</p>
+      </header>
+      <div class="v5-chips" id="repoFilters" role="group" aria-label="按类别筛选仓库"></div>
+      <div class="v5-repo-grid" id="repoGrid"></div>
+      <p class="v5-note v5-reveal">许可证：Apache-2.0 —— agent-contract / agent-deal / OMNI 及 omni-* 组件；MIT —— agent-supply / agent-sandbox / TrustGate / MCP 审计 Demo。全部为参考实现、未经第三方审计；FAQ 里有更完整的「能商用吗」。<a href="#faq">→ FAQ</a></p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ACT II — STILL BUILDING (v5)
+       14 ACT-BUILD · 15 DEVLOG · 16 CHANGELOG · 17 ROADMAP
+       ============================================================ -->
+  <section class="v5-act v5-act-2" id="act-build" data-act="2" aria-labelledby="v5Act2Title">
+    <div class="v5-act-bg" aria-hidden="true"><i class="v5-act-glow"></i><span class="v5-act-ghost">02</span></div>
+    <div class="v5-wrap">
+      <div class="v5-act-top v5-reveal"><span class="v5-act-tag">ACT II</span><span class="v5-act-kicker">STILL BUILDING</span><span class="v5-act-range">CH. 14 — 17</span></div>
+      <div class="v5-act-head">
+        <div class="v5-act-title" id="v5Act2Title">
+          <span class="v5-mask"><span>不更新，</span></span>
+          <span class="v5-mask" style="--d:.1s"><span>才是项目死了。</span></span>
+          <span class="v5-mask" style="--d:.2s"><span class="v5-silver">所以把进程摊开。</span></span>
+        </div>
+        <p class="v5-act-lead v5-reveal" style="--d:.26s">Devlog 记「遇到什么、决定了什么」；Changelog 只记「发布了什么」；Roadmap 分已完成 / 进行中 / 计划中。没有日期承诺；没有进展，也会写没有进展。</p>
+      </div>
+      <div class="v5-act-index">
+        <a class="v5-act-link v5-reveal" style="--d:.08s" href="#devlog"><span class="v5-act-no">15</span><b>Devlog</b><em>遇到什么、决定了什么</em><i>→</i></a>
+        <a class="v5-act-link v5-reveal" style="--d:.16s" href="#changelog"><span class="v5-act-no">16</span><b>Changelog</b><em>只记发布了什么</em><i>→</i></a>
+        <a class="v5-act-link v5-reveal" style="--d:.24s" href="#roadmap"><span class="v5-act-no">17</span><b>Roadmap</b><em>已做 / 在做 / 想做</em><i>→</i></a>
+      </div>
+      <div class="v5-act-foot v5-reveal" style="--d:.3s">
+        <a href="#devlog">往下：先看 Devlog ↓</a>
+        <a href="#act-how">下一幕：USE IT / JUDGE IT →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-light" id="devlog" aria-labelledby="v5DevlogTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">15 — DEVLOG · 开发日志</div>
+        <h2 class="v5-h2" id="v5DevlogTitle">
+          <span class="v5-mask"><span>还在做，</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">就写下来。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">这里记「日期 + 标题 + 两三句」：这周写了什么、遇到什么、决定了什么，按时间倒序。尽量每周、至少每两周一条；<b>没有进展也会写「没有进展」</b>——这比完美的路线图更难，也更可信。</p>
+      </header>
+      <div class="v5-cadence v5-reveal">
+        <div class="v5-cadence-item"><span class="v5-cadence-k">节奏</span><b>尽量每周 / 至少每两周</b><em>下一次不晚于 2027-01-03；无进展也会写</em></div>
+        <div class="v5-cadence-item"><span class="v5-cadence-k">RSS</span><b><a href="feed.xml">feed.xml ↗</a></b><em>Devlog + Changelog，可加进任意阅读器</em></div>
+        <div class="v5-cadence-item"><span class="v5-cadence-k">邮件订阅</span><b><a href="mailto:3688079239@qq.com?subject=%E8%AE%A2%E9%98%85%20Trust%20OS%20%E6%9B%B4%E6%96%B0">发邮件订阅 ↗</a></b><em>主题「订阅 Trust OS 更新」；无后端、不收集邮箱</em></div>
+      </div>
+      <div class="v5-chips" id="devlogFilters" role="group" aria-label="按标签筛选日志"></div>
+      <div class="v5-timeline" id="devlogList"></div>
+      <p class="v5-note v5-reveal">日志是手写的记录，不是自动生成的「更新通知」；写漏了 / 写错了，欢迎邮件指出来。<a href="#support">→ 支持与赞助（通道申请中）</a></p>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-dark" id="changelog" aria-labelledby="v5ChangelogTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">16 — CHANGELOG · 更新日志</div>
+        <h2 class="v5-h2" id="v5ChangelogTitle">
+          <span class="v5-mask"><span>只记「发布了什么」。</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">包括删掉了什么。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">和 Devlog 不同，这里只记版本变化：<b>Added / Fixed / Removed</b>。值得一提的是 Removed ——「删掉假实现」是这个项目的传统：假恢复、假连接、假指标、假发送，都曾被写出来，然后被删掉、换成真的或诚实地禁用。</p>
+      </header>
+      <div class="v5-chips" id="changelogFilters" role="group" aria-label="按产品筛选更新日志"></div>
+      <div class="v5-changelog" id="changelogList"></div>
+      <p class="v5-note v5-reveal">版本与日期以各仓库 CHANGELOG / release / commit 为准；OMNI 的「删掉假实现」来自 <a href="https://github.com/jiangyilun666/omni/blob/main/docs/ROADMAP-STATUS.md" target="_blank" rel="noopener">ROADMAP-STATUS.md ↗</a>。参考实现，未经第三方审计。</p>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-light" id="roadmap" aria-labelledby="v5RoadmapTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">17 — ROADMAP · 路线图</div>
+        <h2 class="v5-h2" id="v5RoadmapTitle">
+          <span class="v5-mask"><span>已做、在做、</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">想做。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">三栏：<b>已完成 ✅ / 进行中 🔄 / 计划中 ⬜</b>。没有日期承诺——「计划中」不等于「会做」，「进行中」也可能随时停下并写进 Devlog。钱投下去会做成什么，看这一页，也看 Devlog 有没有持续更新。</p>
+      </header>
+      <div class="v5-road">
+        <div class="v5-road-col v5-road-done">
+          <div class="v5-road-head"><span class="v5-road-ico">✅</span><b>已完成</b><em id="rmDoneCount">0 项</em></div>
+          <div class="v5-road-list" id="roadmapDone"></div>
+        </div>
+        <div class="v5-road-col v5-road-doing">
+          <div class="v5-road-head"><span class="v5-road-ico">🔄</span><b>进行中</b><em id="rmDoingCount">0 项</em></div>
+          <div class="v5-road-list" id="roadmapDoing"></div>
+        </div>
+        <div class="v5-road-col v5-road-planned">
+          <div class="v5-road-head"><span class="v5-road-ico">⬜</span><b>计划中</b><em id="rmPlannedCount">0 项</em></div>
+          <div class="v5-road-list" id="roadmapPlanned"></div>
+        </div>
+      </div>
+      <p class="v5-note v5-reveal" id="roadmapNote"></p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ACT III — USE IT / JUDGE IT (v5)
+       18 ACT-HOW · 19 ARCHITECTURE · 20 COMPARE · 21 USE-CASES
+       22 QUICKSTART · 23 SECURITY-MODEL
+       ============================================================ -->
+  <section class="v5-act v5-act-3" id="act-how" data-act="3" aria-labelledby="v5Act3Title">
+    <div class="v5-act-bg" aria-hidden="true"><i class="v5-act-glow"></i><span class="v5-act-ghost">03</span></div>
+    <div class="v5-wrap">
+      <div class="v5-act-top v5-reveal"><span class="v5-act-tag">ACT III</span><span class="v5-act-kicker">USE IT / JUDGE IT</span><span class="v5-act-range">CH. 18 — 23</span></div>
+      <div class="v5-act-head">
+        <div class="v5-act-title" id="v5Act3Title">
+          <span class="v5-mask"><span>别信形容词。</span></span>
+          <span class="v5-mask" style="--d:.12s"><span class="v5-silver">信边界。</span></span>
+        </div>
+        <p class="v5-act-lead v5-reveal" style="--d:.22s">一张架构图、一张诚实对比表、一份威胁模型、五个可复制的命令——用它们来判断我们值不值得用，也判断<b>什么时候不该用</b>。</p>
+      </div>
+      <div class="v5-act-index">
+        <a class="v5-act-link v5-reveal" style="--d:.06s" href="#architecture"><span class="v5-act-no">19</span><b>架构图</b><em>一张图看懂它坐在哪</em><i>→</i></a>
+        <a class="v5-act-link v5-reveal" style="--d:.12s" href="#compare"><span class="v5-act-no">20</span><b>诚实对比</b><em>什么时候不该用我们</em><i>→</i></a>
+        <a class="v5-act-link v5-reveal" style="--d:.18s" href="#use-cases"><span class="v5-act-no">21</span><b>谁该用</b><em>四类角色 × 场景</em><i>→</i></a>
+        <a class="v5-act-link v5-reveal" style="--d:.24s" href="#quickstart"><span class="v5-act-no">22</span><b>5 分钟上手</b><em>四组可复制命令</em><i>→</i></a>
+        <a class="v5-act-link v5-reveal" style="--d:.3s" href="#security-model"><span class="v5-act-no">23</span><b>威胁模型</b><em>能挡什么 / 挡不住什么</em><i>→</i></a>
+      </div>
+      <div class="v5-act-foot v5-reveal" style="--d:.34s">
+        <a href="#architecture">往下：先看架构图 ↓</a>
+        <a href="#act-community">下一幕：OPEN SOURCE →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-light" id="architecture" aria-labelledby="v5ArchTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">19 — ARCHITECTURE · 一张图</div>
+        <h2 class="v5-h2" id="v5ArchTitle">
+          <span class="v5-mask"><span>它坐在哪，</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">就决定了它管什么。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">从上架前的静态审计，到运行时的决定与审批，再到事后的回执与证据链——点任意节点，看它负责什么、边界在哪、数字从哪来。</p>
+      </header>
+      <div class="v5-arch">
+        <div class="v5-arch-stages">
+          <div class="v5-arch-stage">
+            <div class="v5-arch-stage-head"><b>BEFORE</b><span>上架前 · 静态</span></div>
+            <button type="button" class="v5-arch-node" data-node="supply"><b>agent-supply</b><span>声明 vs 代码 · Attestation</span><em>544 tests</em></button>
+            <button type="button" class="v5-arch-node" data-node="auditdemo"><b>mcp-tool-poisoning-audit</b><span>审计门面 · 样本 · 录屏</span><em>3 samples</em></button>
+          </div>
+          <div class="v5-arch-stage v5-arch-stage-mid">
+            <div class="v5-arch-stage-head"><b>DURING</b><span>运行中 · 每次调用</span></div>
+            <button type="button" class="v5-arch-node v5-arch-node-hi" data-node="trustgate"><b>TrustGate</b><span>MCP 信任平面 · 六层决定</span><em>24 tests · 3 端验证</em></button>
+            <button type="button" class="v5-arch-node" data-node="guard"><b>omni-guard</b><span>进程内九层闸门</span><em>92,160 states</em></button>
+            <button type="button" class="v5-arch-node" data-node="omni"><b>OMNI</b><span>桌面数字员工 · 审批</span><em>961 assertions</em></button>
+          </div>
+          <div class="v5-arch-stage">
+            <div class="v5-arch-stage-head"><b>AFTER</b><span>事后 · 证据</span></div>
+            <button type="button" class="v5-arch-node" data-node="receipt"><b>omni-receipt</b><span>回执 · 见证 · 时间戳</span><em>233 tests</em></button>
+            <button type="button" class="v5-arch-node" data-node="evidencedemo"><b>omni-evidence-demo</b><span>Evidence Pack v2 · 端到端</span><em>73 assertions</em></button>
+          </div>
+        </div>
+        <div class="v5-arch-os">
+          <span class="v5-arch-os-label">TRUST OS 原语（被上面各层复用）</span>
+          <div class="v5-arch-os-nodes">
+            <button type="button" class="v5-arch-node v5-arch-node-sm" data-node="trust"><b>omni-trust</b><span>策略内核 / 风险目录</span></button>
+            <button type="button" class="v5-arch-node v5-arch-node-sm" data-node="modelsign"><b>omni-model-sign</b><span>模型来源签名</span></button>
+            <button type="button" class="v5-arch-node v5-arch-node-sm" data-node="connector"><b>omni-connector-contract</b><span>连接器契约 / 错误码</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="v5-arch-detail v5-reveal" id="archDetail" aria-live="polite"></div>
+      <p class="v5-note v5-reveal">这是一张职责图，不是部署拓扑：各仓库可单独采用，也可组合。每个节点的边界都写明；完整威胁模型见 <a href="#security-model">#security-model</a> 与 <a href="https://github.com/jiangyilun666/trustgate/blob/main/THREAT-MODEL.md" target="_blank" rel="noopener">TrustGate THREAT-MODEL ↗</a>。</p>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-dark" id="compare" aria-labelledby="v5CompareTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">20 — COMPARE · 诚实对比</div>
+        <h2 class="v5-h2" id="v5CompareTitle">
+          <span class="v5-mask"><span>它不是所有问题的答案。</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">但这些问题，它答得好。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">这不是对任何具体产品的评测，而是四种常见做法的设计取舍对照。看清楚「你缺的是哪一层」，再决定要不要用我们。</p>
+      </header>
+      <div class="v5-table-wrap" tabindex="0" role="region" aria-label="对比表，可左右滑动">
+        <table class="v5-compare">
+          <thead><tr><th scope="col">维度</th><th scope="col">自建 guardrail</th><th scope="col">传统日志 / 审计</th><th scope="col">通用 MCP 网关</th><th scope="col" class="v5-col-us">TrustGate（我们）</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">接入方式</th><td>改 Agent / 框架代码</td><td>事后收集日志</td><td>改 MCP 配置</td><td class="v5-col-us">改 MCP 配置 + 一份按真实工具名写的策略；不改 Agent / 服务端</td></tr>
+            <tr><th scope="row">拒绝是否真的阻断</th><td>取决于实现</td><td>不阻断（事后）</td><td>多数可以</td><td class="v5-col-us">拒绝 / 待审批<b>绝不转发</b>给服务端</td></tr>
+            <tr><th scope="row">审批绑定精确参数</th><td>通常靠业务代码</td><td>通常没有</td><td>少见 / 不统一</td><td class="v5-col-us">Ed25519 审批绑定 <code>sha256(tool + 指纹 + 策略摘要)</code> + TTL</td></tr>
+            <tr><th scope="row">跨调用污点 / 序列</th><td>要自己写</td><td>事后分析</td><td>少见</td><td class="v5-col-us">内置 L4：读过 PII / 密钥后禁止 egress</td></tr>
+            <tr><th scope="row">证据能否被第三方重放</th><td>没有统一格式</td><td>信任写日志的人</td><td>多为日志 / 审计记录</td><td class="v5-col-us">策略快照 + 回执链 + 签名；Node / Python / 浏览器重算每个决定</td></tr>
+            <tr><th scope="row">运行时依赖 / 部署</th><td>绑框架</td><td>依赖日志平台</td><td>视实现而定</td><td class="v5-col-us">零运行时依赖；stdio 代理（v0.1 仅 stdio）</td></tr>
+            <tr><th scope="row">最强的地方</th><td>贴合业务</td><td>全量留痕</td><td>统一入口 / 治理</td><td class="v5-col-us">「先决定、不转发、可重放」——把三者同时放进一份可验证的证据</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="v5-table-hint">← 左右滑动查看完整对比 →</p>
+      <h3 class="v5-h3 v5-reveal">什么时候我们不是最优解（甚至不该用）</h3>
+      <div class="v5-notbest">
+        <div class="v5-notbest-card v5-reveal"><span class="v5-tag v5-tag-red">隔离</span><b>需要进程 / 系统级隔离</b><p>TrustGate 不是沙箱，不隔离进程、不降权、不拦系统调用；agent-sandbox 也只是进程内逻辑沙箱。需要强隔离请用容器 / VM / OS 沙箱。</p></div>
+        <div class="v5-notbest-card v5-reveal" style="--d:.08s"><span class="v5-tag v5-tag-red">内容</span><b>需要内容安全 / 模型防火墙</b><p>TrustGate 只看发出去的调用参数，<b>不检查工具返回内容</b>，不检测提示词注入；内容审核请用专门的模型 / 内容安全网关。</p></div>
+        <div class="v5-notbest-card v5-reveal" style="--d:.16s"><span class="v5-tag v5-tag-red">合规</span><b>需要成熟合规 / SLA / 认证</b><p>全部是参考实现、未经第三方审计；OMNI 是 alpha。选经受审计的商业产品，或在你们预算内先做外部审计。</p></div>
+        <div class="v5-notbest-card v5-reveal" style="--d:.24s"><span class="v5-tag v5-tag-red">形态</span><b>需要多租户 HTTP 网关 / 限流</b><p>TrustGate v0.1 只有 stdio，一个 gateway 进程 = 一个会话；HTTP/SSE、限流、配额、多租户都在路线图上。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-light" id="use-cases" aria-labelledby="v5UseTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">21 — WHO IT'S FOR · 谁该用</div>
+        <h2 class="v5-h2" id="v5UseTitle">
+          <span class="v5-mask"><span>如果你在这四类里，</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">这里有你的起点。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">不必全用。选你缺的那一层，从对应的仓库和命令开始。</p>
+      </header>
+      <div class="v5-use-grid">
+        <article class="v5-use-card v5-reveal"><span class="v5-use-k">01 · PLATFORM</span><h3>MCP 平台 / 工具市场</h3><p class="v5-use-who">上架前要回答：这个工具说的和做的是一回事吗？</p><p><b>用：</b><code>agent-supply</code> 的 AST / 污点审计 + Supply Attestation；<code>mcp-tool-poisoning-audit</code> 的样本与在线审计台。</p><p class="v5-use-bound">边界：静态审计抓不到运行时行为；不是第三方认证。</p><a class="v5-use-link" href="https://aetherj.xin/mcp-tool-poisoning-audit/" target="_blank" rel="noopener">从 MCP 审计 Demo 开始 ↗</a></article>
+        <article class="v5-use-card v5-reveal" style="--d:.08s"><span class="v5-use-k">02 · TEAM</span><h3>给 Agent 接真实工具的团队</h3><p class="v5-use-who">工具能读文件、发邮件、调 shell；你需要在放行前拦一道，并且能复盘。</p><p><b>用：</b><code>TrustGate</code>：stdio 网关 + 为你真实 server 的工具名写策略；拒绝 / 待审批不转发；证据可重放。</p><p class="v5-use-bound">边界：不是沙箱；只管经过网关的流量；v0.1 仅 stdio。</p><a class="v5-use-link" href="https://aetherj.xin/trustgate/" target="_blank" rel="noopener">从 TrustGate 开始 ↗</a></article>
+        <article class="v5-use-card v5-reveal" style="--d:.16s"><span class="v5-use-k">03 · BUILDER</span><h3>Agent 框架 / 工具开发者</h3><p class="v5-use-who">能改代码；想把审批、回执、策略内核做成库，而不是每次重写。</p><p><b>用：</b><code>omni-guard</code>（九层闸门）、<code>omni-receipt</code>（回执 / 证据）、<code>omni-trust</code>（策略内核）；端到端示例见 <code>omni-evidence-demo</code>。</p><p class="v5-use-bound">边界：preview；有界验证不是形式化证明。</p><a class="v5-use-link" href="https://github.com/jiangyilun666/omni-evidence-demo" target="_blank" rel="noopener">从证据链 Demo 开始 ↗</a></article>
+        <article class="v5-use-card v5-reveal" style="--d:.24s"><span class="v5-use-k">04 · RESEARCH</span><h3>安全研究者 / 教学</h3><p class="v5-use-who">想看清「策略、审批、证据、重放」到底怎么拼在一起，并且能改、能跑、能挑错。</p><p><b>用：</b>样本 + <code>SPEC.md</code> / <code>THREAT-MODEL.md</code> + 独立 Python 验证器；<code>mcp-tool-poisoning-audit</code> 的 3 个样本与真实结果。</p><p class="v5-use-bound">边界：参考实现、未审计；欢迎把「拦不住」的样本提成 issue。</p><a class="v5-use-link" href="https://github.com/jiangyilun666/trustgate/blob/main/THREAT-MODEL.md" target="_blank" rel="noopener">从威胁模型开始 ↗</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-dark" id="quickstart" aria-labelledby="v5QuickTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">22 — QUICKSTART · 5 分钟上手</div>
+        <h2 class="v5-h2" id="v5QuickTitle">
+          <span class="v5-mask"><span>四组命令，</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">选一个开始。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">全部可复制、可离线复跑；除 OMNI（Electron 桌面）外，其它只需要 Node ≥ 20 或 Python 标准库。运行前请先看对应仓库的诚实边界。</p>
+      </header>
+      <div class="v5-tabs">
+        <div class="v5-tab-btns" role="tablist" aria-label="快速上手">
+          <button type="button" class="v5-tab-btn active" role="tab" aria-selected="true" aria-controls="qs-trustgate" id="qs-btn-trustgate" data-tab="trustgate">TrustGate</button>
+          <button type="button" class="v5-tab-btn" role="tab" aria-selected="false" aria-controls="qs-audit" id="qs-btn-audit" data-tab="audit" tabindex="-1">MCP 审计</button>
+          <button type="button" class="v5-tab-btn" role="tab" aria-selected="false" aria-controls="qs-ats" id="qs-btn-ats" data-tab="ats" tabindex="-1">ATS</button>
+          <button type="button" class="v5-tab-btn" role="tab" aria-selected="false" aria-controls="qs-omni" id="qs-btn-omni" data-tab="omni" tabindex="-1">OMNI</button>
+        </div>
+        <div class="v5-tab-panels">
+          <div class="v5-tab-panel active" role="tabpanel" id="qs-trustgate" aria-labelledby="qs-btn-trustgate">
+            <ol class="v5-steps">
+              <li><b>跑一次真实 gateway 会话（合成 server）</b>：11 次调用 → 3 allow / 6 deny / 2 approval_required；Node 与独立 Python 都 11/11。</li>
+              <li><b>篡改证据</b>：7 种改法 → 两个验证器 7/7 拒绝。</li>
+              <li><b>接真实 MCP server</b>：按你的 server 的 <code>tools/list</code> 写策略（官方 filesystem 模板已附）。</li>
+            </ol>
+            <div class="v5-code"><div class="v5-code-head"><span>bash · TrustGate</span><button type="button" class="v5-copy" data-copy-sel="#qs-trustgate-code">复制</button></div><pre id="qs-trustgate-code">git clone https://github.com/jiangyilun666/trustgate.git &amp;&amp; cd trustgate
+node bin/trustgate.mjs demo
+node bin/trustgate.mjs verify --evidence demo/out/evidence.json --public-key keys/issuer.pub.json
+python verifiers/verify.py --evidence demo/out/evidence.json --public-key keys/issuer.pub.json
+node demo/tamper.mjs
+
+# 真实官方 filesystem server（不随仓库分发；需自己安装）
+FS_SERVER=/path/to/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js \
+  node demo/real-filesystem/run.mjs</pre></div>
+            <p class="v5-tab-note">要求：Node ≥ 20、Python 3（仅独立验证器）。真实 server 实测：2.5.0 = 18 工具 / 0.2.0 = 9 工具；3/3。策略模板：<code>policies/filesystem-official.json</code>。</p>
+          </div>
+          <div class="v5-tab-panel" role="tabpanel" id="qs-audit" aria-labelledby="qs-btn-audit" hidden>
+            <ol class="v5-steps">
+              <li>安装真实引擎 <code>agent-supply</code>（零运行时依赖）。</li>
+              <li>对 <code>notes-mcp-pro</code> 跑三种查法：只查声明、查源码、查数据流。</li>
+              <li>核对 <code>results/</code> 里的原始 JSON 与可验签 attestation。</li>
+            </ol>
+            <div class="v5-code"><div class="v5-code-head"><span>bash · MCP 审计</span><button type="button" class="v5-copy" data-copy-sel="#qs-audit-code">复制</button></div><pre id="qs-audit-code">git clone https://github.com/jiangyilun666/agent-supply.git
+python -m pip install -e agent-supply
+git clone https://github.com/jiangyilun666/mcp-tool-poisoning-audit.git
+cd mcp-tool-poisoning-audit
+agent-supply audit samples/notes-mcp-pro --json              # 4 errors, exit 1
+agent-supply audit samples/notes-mcp-pro/server.json --json  # 0 errors, exit 0
+agent-supply dataflow samples/notes-mcp-pro --json           # 2 flows, exit 1</pre></div>
+            <p class="v5-tab-note">只查声明会放行「清单说只读、代码却联网 + shell」的样本——这正是要一起看声明、源码与数据流的原因。</p>
+          </div>
+          <div class="v5-tab-panel" role="tabpanel" id="qs-ats" aria-labelledby="qs-btn-ats" hidden>
+            <ol class="v5-steps">
+              <li>克隆任一 ATS 仓库；纯标准库、零运行时依赖（测试需要 pytest）。</li>
+              <li>运行 <code>python -m pytest -q</code>；四个仓库合计 2,183 passed（2 skipped）。</li>
+              <li>覆盖率：97.32 / 97.77 / 97.09；agent-deal 本轮未重测。</li>
+            </ol>
+            <div class="v5-code"><div class="v5-code-head"><span>bash · ATS</span><button type="button" class="v5-copy" data-copy-sel="#qs-ats-code">复制</button></div><pre id="qs-ats-code">git clone https://github.com/jiangyilun666/agent-supply.git &amp;&amp; cd agent-supply
+python -m pytest -q
+# 其它三仓同理：agent-contract / agent-sandbox / agent-deal
+# 完整复验入口见 #reverify</pre></div>
+            <p class="v5-tab-note">参考实现，不是行业标准；详情与边界见各仓库 README。</p>
+          </div>
+          <div class="v5-tab-panel" role="tabpanel" id="qs-omni" aria-labelledby="qs-btn-omni" hidden>
+            <ol class="v5-steps">
+              <li>克隆 <code>omni</code>；它是 Electron 桌面应用（Windows 11 真机验证；无签名安装包 / 自动更新）。</li>
+              <li><code>npm ci</code> 后 <code>npm run verify</code>（typecheck + tests + docs + machines + build）。</li>
+              <li>当前 961 assertions / 71 test files；18 routes axe 0；仍为 alpha preview。</li>
+            </ol>
+            <div class="v5-code"><div class="v5-code-head"><span>bash · OMNI</span><button type="button" class="v5-copy" data-copy-sel="#qs-omni-code">复制</button></div><pre id="qs-omni-code">git clone https://github.com/jiangyilun666/omni.git &amp;&amp; cd omni
+npm ci
+npm run verify
+# 预览版边界：无签名安装包 / 自动更新；未对真实在线服务发起调用</pre></div>
+            <p class="v5-tab-note">想先玩不装环境？回到 <a href="#omni-demo">04 试 OMNI</a> 的脚本化虚拟体验（不连接服务、不调用模型）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-light" id="security-model" aria-labelledby="v5SecurityTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">23 — THREAT MODEL · 能挡与挡不住</div>
+        <h2 class="v5-h2" id="v5SecurityTitle">
+          <span class="v5-mask"><span>它挡什么，</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">它挡不住什么。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">以 TrustGate 的威胁模型为例（点标题展开）。每一条都写残余风险——安全工具最该怕的，是让边界看起来比实际更坚固。</p>
+      </header>
+      <div class="v5-acc-list" id="threatList">
+        <div class="v5-acc"><button type="button" class="v5-acc-head" aria-expanded="false" id="th-b1" aria-controls="th-p1"><span class="v5-acc-tag">外泄</span><b>被诱导读密钥 / 联系人，再外发</b><span class="v5-acc-arrow" aria-hidden="true">+</span></button><div class="v5-acc-panel" id="th-p1" role="region" aria-labelledby="th-b1"><div class="v5-acc-inner"><p><b>挡：</b>L3 参数红线（路径 glob / 命令与 URL regex）+ L4 跨调用序列（读过 PII / 密钥后禁止 egress）；拒绝与待审批不转发。</p><p><b>残余：</b>策略没覆盖的路径；工具返回内容不检查；被放行的服务端仍以你的用户权限运行。</p></div></div></div>
+        <div class="v5-acc"><button type="button" class="v5-acc-head" aria-expanded="false" id="th-b2" aria-controls="th-p2"><span class="v5-acc-tag">TOCTOU</span><b>批准之后参数被换掉</b><span class="v5-acc-arrow" aria-hidden="true">+</span></button><div class="v5-acc-panel" id="th-p2" role="region" aria-labelledby="th-b2"><div class="v5-acc-inner"><p><b>挡：</b>审批绑定 <code>sha256(tool + 参数指纹 + 策略摘要)</code>；改一个字节就是新指纹、新审批号，旧审批失效。</p><p><b>残余：</b>审批人看错语义；策略引擎 / 验证器自身 bug；审批在过期前可对完全相同参数重复使用（v0.1 非一次性消费）。</p></div></div></div>
+        <div class="v5-acc"><button type="button" class="v5-acc-head" aria-expanded="false" id="th-b3" aria-controls="th-p3"><span class="v5-acc-tag">审批</span><b>伪造 / 过期 / 未知审批人</b><span class="v5-acc-arrow" aria-hidden="true">+</span></button><div class="v5-acc-panel" id="th-p3" role="region" aria-labelledby="th-b3"><div class="v5-acc-inner"><p><b>挡：</b>Ed25519 签名；审批人公钥在策略快照（被摘要与证据签名覆盖）；TTL；签发时刻可见；append-only 账本。</p><p><b>残余：</b>审批私钥被窃；demo 密钥不是生产密钥，生产请用 HSM / KMS。</p></div></div></div>
+        <div class="v5-acc"><button type="button" class="v5-acc-head" aria-expanded="false" id="th-b4" aria-controls="th-p4"><span class="v5-acc-tag">证据</span><b>篡改审计日志 / 证据包</b><span class="v5-acc-arrow" aria-hidden="true">+</span></button><div class="v5-acc-panel" id="th-p4" role="region" aria-labelledby="th-b4"><div class="v5-acc-inner"><p><b>挡：</b>回执哈希链 + 策略快照摘要 + Ed25519 签名；验证器重算链、指纹、审批与每个决定；7 种篡改 7/7 被两种验证器拒绝。</p><p><b>残余：</b>不固定公钥时，攻击者可换掉整套证据 + 公钥；删除末尾（截断）需外部锚定 chainHead；证据含完整参数（敏感）。</p></div></div></div>
+        <div class="v5-acc"><button type="button" class="v5-acc-head" aria-expanded="false" id="th-b5" aria-controls="th-p5"><span class="v5-acc-tag">绕过</span><b>Agent / 配置绕过网关</b><span class="v5-acc-arrow" aria-hidden="true">+</span></button><div class="v5-acc-panel" id="th-p5" role="region" aria-labelledby="th-b5"><div class="v5-acc-inner"><p><b>挡：</b>无——网关只能管它自己那条 stdio 通道。</p><p><b>要做的：</b>把 TrustGate 当唯一入口（配置里只保留这一个）；真正隔离用容器 / VM / OS 沙箱。</p></div></div></div>
+        <div class="v5-acc"><button type="button" class="v5-acc-head" aria-expanded="false" id="th-b6" aria-controls="th-p6"><span class="v5-acc-tag">供应链</span><b>工具描述投毒 / 声明造假</b><span class="v5-acc-arrow" aria-hidden="true">+</span></button><div class="v5-acc-panel" id="th-p6" role="region" aria-labelledby="th-b6"><div class="v5-acc-inner"><p><b>挡：</b>运行时层不检测语义；上架前用 <code>agent-supply</code> 的 AST + 污点审计（声明 vs 代码）与 <code>mcp-tool-poisoning-audit</code> 的样本。</p><p><b>残余：</b>静态规则有限，抓不到运行时行为；不检测工具返回内容里的提示词注入。</p></div></div></div>
+        <div class="v5-acc"><button type="button" class="v5-acc-head" aria-expanded="false" id="th-b7" aria-controls="th-p7"><span class="v5-acc-tag">运行时</span><b>密钥泄漏 / 同权限攻击 / 资源耗尽</b><span class="v5-acc-arrow" aria-hidden="true">+</span></button><div class="v5-acc-panel" id="th-p7" role="region" aria-labelledby="th-b7"><div class="v5-acc-inner"><p><b>挡：</b>没有——v0.1 无速率限制 / 配额 / 大参数上限；不是沙箱。签发 / 审批密钥是信任根。</p><p><b>要做的：</b>HSM / KMS、OS 级隔离、入口层限流；把证据当敏感文件；固定公钥（<code>--public-key</code>）。</p></div></div></div>
+      </div>
+      <div class="v5-nongoals v5-reveal">
+        <span class="v5-nongoal">✕ 不是沙箱</span><span class="v5-nongoal">✕ 不检查工具返回内容</span><span class="v5-nongoal">✕ 不是形式化证明</span><span class="v5-nongoal">✕ 不是第三方审计 / 认证</span><span class="v5-nongoal">✕ v0.1 仅 stdio</span><span class="v5-nongoal">✕ 无 SLA</span>
+      </div>
+      <p class="v5-note v5-reveal">完整威胁模型：<a href="https://github.com/jiangyilun666/trustgate/blob/main/THREAT-MODEL.md" target="_blank" rel="noopener">TrustGate THREAT-MODEL ↗</a> · <a href="https://github.com/jiangyilun666/trustgate/blob/main/SPEC.md" target="_blank" rel="noopener">SPEC.md ↗</a>。它不证明策略写得对，也不替你隔离进程。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ACT IV — OPEN SOURCE / STILL HERE (v5)
+       24 ACT-COMMUNITY · 25 GLOSSARY · 26 FAQ · 27 CONTACT
+       28 SUPPORT · 29 CONTRIBUTING
+       ============================================================ -->
+  <section class="v5-act v5-act-4" id="act-community" data-act="4" aria-labelledby="v5Act4Title">
+    <div class="v5-act-bg" aria-hidden="true"><i class="v5-act-glow"></i><span class="v5-act-ghost">04</span></div>
+    <div class="v5-wrap">
+      <div class="v5-act-top v5-reveal"><span class="v5-act-tag">ACT IV</span><span class="v5-act-kicker">OPEN SOURCE / STILL HERE</span><span class="v5-act-range">CH. 24 — 29</span></div>
+      <div class="v5-act-head">
+        <div class="v5-act-title" id="v5Act4Title">
+          <span class="v5-mask"><span>一个人在做。</span></span>
+          <span class="v5-mask" style="--d:.12s"><span class="v5-silver">但不必只有一个人。</span></span>
+        </div>
+        <p class="v5-act-lead v5-reveal" style="--d:.22s">公开许可、公开联系方式、公开安全披露；FAQ 先回答最常被问的；支持 / 赞助通道在申请中，先留一个诚实的位置——不放假按钮，不放没开通的链接。</p>
+      </div>
+      <div class="v5-act-index">
+        <a class="v5-act-link v5-reveal" style="--d:.06s" href="#glossary"><span class="v5-act-no">25</span><b>术语表</b><em>13 个词，说清我们在说什么</em><i>→</i></a>
+        <a class="v5-act-link v5-reveal" style="--d:.12s" href="#faq"><span class="v5-act-no">26</span><b>FAQ</b><em>8 个最常被问的问题</em><i>→</i></a>
+        <a class="v5-act-link v5-reveal" style="--d:.18s" href="#contact"><span class="v5-act-no">27</span><b>联系</b><em>邮箱、GitHub、安全披露</em><i>→</i></a>
+        <a class="v5-act-link v5-reveal" style="--d:.24s" href="#support"><span class="v5-act-no">28</span><b>支持与赞助</b><em>通道申请中 · 先留口子</em><i>→</i></a>
+        <a class="v5-act-link v5-reveal" style="--d:.3s" href="#contributing"><span class="v5-act-no">29</span><b>参与</b><em>许可、怎么帮、安全披露</em><i>→</i></a>
+      </div>
+      <div class="v5-act-foot v5-reveal" style="--d:.34s">
+        <a href="#glossary">往下：先看术语表 ↓</a>
+        <a href="#cta">最后：End Card →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-light" id="glossary" aria-labelledby="v5GlossaryTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">25 — GLOSSARY · 术语表</div>
+        <h2 class="v5-h2" id="v5GlossaryTitle">
+          <span class="v5-mask"><span>先把词说清，</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">再谈信不信。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">13 个会反复出现的词。每个定义都尽量对齐仓库里的真实实现；发现不准确，欢迎邮件指出来。</p>
+      </header>
+      <div class="v5-glossary" id="glossaryGrid"></div>
+      <p class="v5-note v5-reveal">定义是帮助理解的，不构成额外承诺；精确行为以各仓库 SPEC / README 与测试为准。</p>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-dark" id="faq" aria-labelledby="v5FaqTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">26 — FAQ · 常见问题</div>
+        <h2 class="v5-h2" id="v5FaqTitle">
+          <span class="v5-mask"><span>被问得最多的，</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">先在这里回答。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">8 个问题：能不能商用、和别的方案有什么区别、怎么复现、为什么这么多仓库、能不能上生产、会不会停更、2,182 还是 2,183、安全问题怎么报。答案里有链接，不藏边界。</p>
+      </header>
+      <div class="v5-faq" id="faqList"></div>
+      <p class="v5-note v5-reveal">没找到你的问题？→ <a href="#contact">联系与反馈</a>；或者直接邮件 <a href="mailto:3688079239@qq.com">3688079239@qq.com</a>。</p>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-light" id="contact" aria-labelledby="v5ContactTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">27 — CONTACT · 联系与反馈</div>
+        <h2 class="v5-h2" id="v5ContactTitle">
+          <span class="v5-mask"><span>有话直说。</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">邮箱是公开的。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">反馈、合作、安全披露、订阅、赞助——都走同一个邮箱；GitHub issue 适合公开的 bug 与样本。回复尽力而为，<b>不承诺 SLA</b>。</p>
+      </header>
+      <div class="v5-contact-grid">
+        <div class="v5-contact-main v5-reveal">
+          <div class="v5-contact-k">EMAIL · 公开</div>
+          <a class="v5-contact-mail" href="mailto:3688079239@qq.com">3688079239@qq.com</a>
+          <div class="v5-contact-actions">
+            <a class="v5-btn v5-btn-solid" href="mailto:3688079239@qq.com?subject=Trust%20OS%20%C2%B7%20%E5%8F%8D%E9%A6%88">写邮件 ↗</a>
+            <button type="button" class="v5-btn v5-btn-ghost v5-copy-email" data-copy-text="3688079239@qq.com">复制邮箱</button>
+          </div>
+          <div class="v5-contact-uses">
+            <span>反馈 / 漏拦误拦</span><span>合作 / 赞助（爱发电申请中）</span><span>邮件订阅更新</span><span>安全问题（主题带 SECURITY）</span>
+          </div>
+        </div>
+        <div class="v5-contact-side">
+          <div class="v5-contact-card v5-reveal" style="--d:.06s"><span class="v5-contact-k">GITHUB</span><b>issue / 讨论 / 仓库</b><p>公开的 bug、样本、真实 MCP server 的 <code>tools/list</code> 欢迎直接开 issue；安全细节走私密渠道。</p><a class="v5-use-link" href="https://github.com/jiangyilun666" target="_blank" rel="noopener">github.com/jiangyilun666 ↗</a></div>
+          <div class="v5-contact-card v5-reveal" style="--d:.12s"><span class="v5-contact-k">DOUYIN · 抖音号</span><b>78360838791</b><p>更新片段与 Demo 录屏；完整内容仍以仓库与本页为准。</p><a class="v5-use-link" href="https://github.com/jiangyilun666" target="_blank" rel="noopener">End Card 可复制抖音号 ↗</a></div>
+          <div class="v5-contact-card v5-reveal" style="--d:.18s"><span class="v5-contact-k">SECURITY</span><b>安全披露</b><p>不要在公开 issue 贴利用细节；优先各仓库 GitHub Security Advisories（如有），或邮件主题带 <code>SECURITY</code>。</p><a class="v5-use-link" href="mailto:3688079239@qq.com?subject=SECURITY%20%C2%B7%20Trust%20Stack">SECURITY 邮件 ↗</a></div>
+        </div>
+      </div>
+      <div class="v5-contact-tips v5-reveal">
+        <b>反馈模板（省一轮来回）：</b><span>① 仓库 / 版本</span><span>② 运行的命令或调用</span><span>③ 期望是什么</span><span>④ 实际是什么</span><span>⑤ 能否公开</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-dark" id="support" aria-labelledby="v5SupportTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">28 — SUPPORT · 支持与赞助</div>
+        <h2 class="v5-h2" id="v5SupportTitle">
+          <span class="v5-mask"><span>赞助通道：</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">暂时关闭，申请中。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">我还在申请爱发电的创作者身份（预计 1–2 天）。开通之前，这里<b>不会放假链接或假按钮</b>；位置先留着——开放后替换成一个真实链接，并在 Devlog 里说明。</p>
+      </header>
+      <div class="v5-support-grid">
+        <div class="v5-sponsor-slot v5-reveal" id="afdian-slot" data-sponsor="afdian" data-state="pending">
+          <div class="v5-sponsor-top"><span class="v5-sponsor-k">SPONSOR SLOT · 预留位</span><span class="v5-sponsor-state">申请中 · 暂未开通</span></div>
+          <div class="v5-sponsor-body">
+            <b class="v5-sponsor-title">爱发电 · 即将开放</b>
+            <p>创作者身份审核中（预计 1–2 天）。开通后这个占位块会换成真实的赞助入口与说明；现在请勿通过任何非本页公布的渠道付款。</p>
+            <div class="v5-sponsor-actions">
+              <a class="v5-btn v5-btn-ghost" href="mailto:3688079239@qq.com?subject=%E8%B5%9E%E5%8A%A9%20%2F%20%E5%90%88%E4%BD%9C%20%C2%B7%20Trust%20OS">开通前：赞助 / 合作邮件 →</a>
+              <button type="button" class="v5-btn v5-btn-ghost v5-copy-email" data-copy-text="3688079239@qq.com">复制邮箱</button>
+            </div>
+            <p class="v5-sponsor-fine">这是一块诚实的「口子」：位置、状态、预计时间都写明；不制造「已经可以付费」的错觉。</p>
+          </div>
+        </div>
+        <div class="v5-support-side">
+          <div class="v5-support-card v5-reveal" style="--d:.06s"><span class="v5-support-k">钱 / 时间会花在哪</span><ul><li><b>真实 MCP server 兼容测试</b>：更多 server 的 <code>tools/list</code>、策略模板、客户端实测</li><li><b>文档与翻译</b>：英文 README / 长文；减少「看不懂」</li><li><b>审计准备材料</b>：威胁模型、测试证据、复现实验（不承诺一定通过审计）</li><li><b>维护时间</b>：依赖升级、issue、真实安装验证</li></ul></div>
+          <div class="v5-support-card v5-reveal" style="--d:.12s"><span class="v5-support-k">承诺</span><ul><li><b>不把安全能力放进付费墙</b>：已有仓库继续公开</li><li><b>不因赞助改结论</b>：不卖「未公开漏洞」，不收「改结论」的钱</li><li><b>公开致谢</b>（经同意）；开通后写透明月报</li><li><b>不承诺路线图日期 / SLA</b>：计划会变，Devlog 会说</li></ul></div>
+        </div>
+      </div>
+      <div class="v5-support-now v5-reveal">
+        <span class="v5-support-k">现在就能帮的 3 件事（不用花钱）</span>
+        <div class="v5-now-grid">
+          <a class="v5-now-card" href="#reverify"><b>① 复验</b><span>随便点一条 claim，去 CI 或本地跑一遍；对不上就告诉我们。</span></a>
+          <a class="v5-now-card" href="mailto:3688079239@qq.com?subject=%E6%BC%8F%E6%8B%A6%20%2F%20%E8%AF%AF%E6%8B%A6%20%C2%B7%20Trust%20OS"><b>② 报漏拦 / 误拦</b><span>附上策略、调用与期望；真实样本比 star 有价值。</span></a>
+          <a class="v5-now-card" href="#contributing"><b>③ 给真实 server 的 tools/list</b><span>把一个真实 MCP server 的工具列表发来，我们照同样格式写策略模板。</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-sec v5-light" id="contributing" aria-labelledby="v5ContribTitle">
+    <div class="v5-wrap">
+      <header class="v5-head">
+        <div class="v5-kicker v5-reveal">29 — CONTRIBUTING · 参与、许可与安全披露</div>
+        <h2 class="v5-h2" id="v5ContribTitle">
+          <span class="v5-mask"><span>不用写代码，</span></span>
+          <span class="v5-mask" style="--d:.1s"><span class="v5-muted">也能让这个项目更好。</span></span>
+        </h2>
+        <p class="v5-lead v5-reveal" style="--d:.18s">这是一个人的参考实现，最缺的不是 star，是<b>真实场景的反馈与复验</b>：漏拦、误拦、接不上的配置、看不懂的段落、愿意分享的 <code>tools/list</code>。</p>
+      </header>
+      <div class="v5-contrib-grid">
+        <div class="v5-license-card v5-reveal">
+          <span class="v5-contact-k">LICENSE · 许可证分组</span>
+          <div class="v5-license-rows">
+            <div><b>Apache-2.0</b><span>agent-contract · agent-deal · omni · omni-guard · omni-receipt · omni-trust · omni-model-sign · omni-connector-contract · omni-evidence-demo</span></div>
+            <div><b>MIT</b><span>agent-supply · agent-sandbox · TrustGate · mcp-tool-poisoning-audit</span></div>
+          </div>
+          <p class="v5-license-note">可商用（按许可证）；但全部是参考实现、未经第三方审计，不提供担保 / 合规认证。贡献前请读对应仓库的 LICENSE 与 CONTRIBUTING / SECURITY（如有）。</p>
+        </div>
+        <div class="v5-help-grid">
+          <div class="v5-help-card v5-reveal" style="--d:.06s"><b>① 复跑并挑错</b><p>打开 <a href="#reverify">复验面板</a>，去 CI 或本地跑一遍；对不上就带命令 / 版本 / 输出告诉我们。</p></div>
+          <div class="v5-help-card v5-reveal" style="--d:.12s"><b>② 报漏拦 / 误拦</b><p>用真实（或脱敏）调用 + 策略 + 期望 vs 实际；这比功能请求更有用。</p></div>
+          <div class="v5-help-card v5-reveal" style="--d:.18s"><b>③ 给真实 MCP server 的 <code>tools/list</code></b><p>官方 filesystem 已有模板；把其它 server 的工具名 / 参数名发来，照同样格式写进 <code>policies/</code>。</p></div>
+          <div class="v5-help-card v5-reveal" style="--d:.24s"><b>④ 文档 / 翻译 / 教学</b><p>指出看不懂的段落、补英文 README、把样本用进课堂；都欢迎。</p></div>
+        </div>
+      </div>
+      <div class="v5-contrib-steps v5-reveal">
+        <div><b>提交前</b><span>先开 issue 对齐；附复现命令；小 PR 优先；不要提交密钥 / 真实用户数据。</span></div>
+        <div><b>安全披露</b><span>不在公开 issue 贴利用细节；走 GitHub Security Advisories（如有）或邮件 <code>SECURITY</code> 主题。</span></div>
+        <div><b>没有 CLA / 公司流程</b><span>个人项目，没有 CLA、没有公司流程；直接 issue / PR / 邮件即可。</span></div>
+      </div>
+      <p class="v5-note v5-reveal">起点建议：把「它没拦住的样本」提成 issue——那是这个项目最需要的东西。→ <a href="#contact">联系与反馈</a> · <a href="#faq">FAQ</a></p>
+    </div>
+  </section>
+
+  <!-- ============ 30 CTA / 名片 ============ -->
   <section class="cta-section" id="cta">
     <canvas id="creditCanvas" aria-hidden="true"></canvas>
     <div class="cta-aura" aria-hidden="true"></div>
     <div class="container cta-container">
-      <div class="kicker fade-up" style="--d:.0s">10 — END CARD · PRESENTED BY AETHER_J</div>
+      <div class="kicker fade-up" style="--d:.0s">30 — END CARD · PRESENTED BY AETHER_J</div>
       <h2 class="cta-title">
         <span class="reveal-mask"><span>让每一次行动，</span></span>
         <span class="reveal-mask"><span class="silver" style="transition-delay:.12s;display:block;">都留下可验证的证据。</span></span>
@@ -974,7 +1615,7 @@
 
 <footer>
   <div class="footer-inner">
-    <div>OMNI × ATS — Trust, Engineered. Evidence over Claims. · v4</div>
+    <div>OMNI × ATS — Trust, Engineered. Evidence over Claims. · v5</div>
     <div class="r">
       <a href="https://github.com/jiangyilun666" target="_blank" rel="noopener">github.com/jiangyilun666</a>
       <span>© 2026 Aether_J</span>
@@ -988,5 +1629,7 @@
 </button>
 <div class="cursor" id="cursor" aria-hidden="true"><i class="cur-ring"></i><i class="cur-dot"></i></div>
 <script src="app.js"></script>
+<script src="site-data.js"></script>
+<script src="site-v5.js"></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
-# OMNI × ATS — Trust, Engineered. (v4)
+# OMNI × ATS — Trust, Engineered. (v5 · 开源透明档案)
 
-为 Aether_J 的开源信任基础设施 **ATS V1** 与 **OMNI（Preview）** 制作的电影级宣传前端。
-零构建、零第三方依赖、可离线直接打开：**初始页（Gate）→ 7.2 秒电影片头 → 带「OMNI 虚拟体验」的滚动叙事正片 → 电影级结尾名片**。
+为 Aether_J 的开源信任基础设施 **ATS V1** 与 **OMNI（Preview）** 制作的电影级宣传前端 + **v5 开源透明档案**。
+零构建、零第三方依赖、可离线直接打开：**初始页（Gate）→ 7.2 秒电影片头 → 10 章主叙事（含 OMNI 虚拟体验）→ CHAPTER II · BUILD IN PUBLIC（20 个新区块）→ 电影级结尾名片**。
 
 > **在线预览**：<https://aetherj.xin/>（自定义域名；旧地址 `jiangyilun666.github.io` 会自动 301 跳转）　·　**仓库**：<https://github.com/jiangyilun666/jiangyilun666.github.io>
 >
-> 本仓库即 GitHub Pages 站点源文件：`index.html` / `style.css` / `app.js` / `assets/`；推送到 `main` 后 Pages 自动重新发布。
+> 本仓库即 GitHub Pages 站点源文件：`index.html` / `style.css` / `app.js` / `v5.css` / `site-v5.js` / `site-data.js` / `feed.xml` / `assets/`；推送到 `main` 后 Pages 自动重新发布。
 
 > **相关 Demo ①**：TrustGate — MCP 信任平面（六层决定 + 可重放证据，浏览器可验）→ <https://aetherj.xin/trustgate/>　·　仓库 <https://github.com/jiangyilun666/trustgate>
 >
@@ -15,7 +15,28 @@
 
 ---
 
-## 一、v4 新增（相对 v3）
+## 一、v5 新增（相对 v4，2026-12-20）
+
+**CHAPTER II · BUILD IN PUBLIC（开源透明第二幕）**：v4 的 10 个章节、Gate、7.2 秒片头、WebGL、OMNI 虚拟体验、试闸门、验证实验台、End Card 全部保留；在其后新增 **20 个大型区域**，End Card 编号 10 → 30。总计 **31 个 `<section>`（10 旧 + 20 新 + End）**。
+
+| 幕 | 新增区域（编号 / id） |
+| --- | --- |
+| **ACT I · 证据与数字** | ⑩ `#build` 开场 · ⑪ `#numbers` 数据墙 · ⑫ `#reverify` 数据复验面板（「点此复验」→ GitHub Actions / 复跑命令 / 终端记录值） · ⑬ `#projects` 项目矩阵（14 个仓库） |
+| **ACT II · 进程透明** | ⑭ `#act-build` 开场 · ⑮ `#devlog` 开发日志（6 条真实记录、RSS、邮件订阅） · ⑯ `#changelog` 更新日志（7 张版本卡；Added / Fixed / Removed，含「删掉假实现」） · ⑰ `#roadmap` 路线图（✅ 已完成 / 🔄 进行中 / ⬜ 计划中） |
+| **ACT III · 使用与判断** | ⑱ `#act-how` 开场 · ⑲ `#architecture` 架构图（10 个可点节点） · ⑳ `#compare` 诚实对比 + 何时不该用我们 · ㉑ `#use-cases` 谁该用 · ㉒ `#quickstart` 五分钟上手（4 tabs，可复制） · ㉓ `#security-model` 威胁模型（7 条） |
+| **ACT IV · 社区与支持** | ㉔ `#act-community` 开场 · ㉕ `#glossary` 术语表（13 词） · ㉖ `#faq` FAQ（8 问） · ㉗ `#contact` 联系与反馈（公开邮箱 `3688079239@qq.com`） · ㉘ `#support` 支持与赞助（爱发电占位，申请中） · ㉙ `#contributing` 参与 / 许可 / 安全披露 |
+
+- **数据驱动**：`site-data.js` 是唯一内容源（Devlog / Changelog / Roadmap / 复验 claims / 项目矩阵 / FAQ / 术语表 / 架构节点 / 目录）；`site-v5.js` 渲染并接管交互；`v5.css` 负责第二幕样式。**以后写日志只改 `site-data.js`**。
+- **导航**：桌面端 = 5 个核心入口 + 「透明 ▾」Mega Menu（四列）；≤820px = 「目录」全屏 TOC（6 组 30 项）；右侧 11 点 → **15 点章节轨**（旧 10 章 + 4 个 ACT + End），hover 显示标题；`app.js` 改为 anchor 委托 + `window.__omniJump`，并对懒加载图片造成的落点偏移做二次校正。
+- **动效**：数字 count-up、遮罩标题 reveal、卡片 hover、时间线进度、章节轨/ToC 高亮、终端逐字（可跳过）、Tabs / 手风琴 / 筛选；全部 `transform/opacity`，无新 WebGL、无第三方库；`prefers-reduced-motion` 下全部退化。
+- **订阅**：`feed.xml`（RSS 2.0，Devlog + Changelog，13 条）+ 邮件订阅入口；**无后端、不收集邮箱**。
+- **日期 / 数字口径**：数据截至 **2026-12-20**；ATS **2,183** tests（319 + 544 + 368 + 952；另有 2 skipped；第三方建议中的 2,182 未找到出处，本页按 2,183 并注明口径）；下一次 Devlog 不晚于 **2027-01-03**。复验面板对每条记录都标「README / CI 记录值」或「本机实测输出」。
+- **联系 / 赞助**：邮箱 `3688079239@qq.com` 公开；**赞助通道暂未开通**（爱发电创作者申请中，预计 1–2 天）——`#support` 用虚线占位（`#afdian-slot`, `data-sponsor="afdian"`），开通后替换为真实链接 / 二维码并在 Devlog 说明。**没有放任何假的赞助链接或按钮。**
+- **验证**：`node --check app.js site-v5.js site-data.js`；`node tools/build-feed.mjs`；本地 `python -m http.server` + Playwright（1440×900 / 1024×768 / 390×844）；截图见 `screenshots/`（`d-v5-*` / `t-v5-*` / `m-v5-*`）。
+
+---
+
+## 一·旧、v4 新增（相对 v3）
 
 | 类别 | v4 新增内容 |
 | --- | --- |
@@ -60,7 +81,9 @@
 
 ---
 
-## 三、体验结构（10 个正片章节）
+## 三、体验结构（v5：主叙事 10 章 + 第二幕 20 区 = 30 个编号区块）
+
+> 下表是 v4 的 10 章；v5 在 09 HONEST 与 End Card 之间插入 CHAPTER II（见「一、v5 新增」），End Card 编号改为 30。
 
 | 章节 | 内容 |
 | --- | --- |
@@ -92,15 +115,20 @@
 
 ```
 omni-trust-site/
-├─ index.html          页面结构与全部内容（Gate + 片头 + 10 章节，含 OMNI 虚拟体验）
-├─ style.css           视觉系统 / 片头 / 交互组件 / 虚拟体验 / End Card / 响应式
-├─ app.js              状态机 / WebGL / Canvas FX / Web Audio / 光标 / 试闸门 / 验证实验台 / 虚拟体验
+├─ index.html          页面结构：Gate + 片头 + 主叙事 10 章 + CHAPTER II 20 区 + End Card（30）
+├─ style.css           v4 视觉系统 / 片头 / 交互组件 / 虚拟体验 / End Card / 响应式
+├─ v5.css              v5 第二幕 + Mega Menu / 移动目录 / 章节轨 / 复验面板 / 时间线 / 组件 / reduced-motion
+├─ app.js              v4 状态机 / WebGL / Canvas FX / 试闸门 / 验证实验台 / 虚拟体验；v5 只加 anchor 委托 + __omniJump
+├─ site-data.js        v5 唯一内容源（devlog / changelog / roadmap / claims / repos / faq / glossary / arch / toc）
+├─ site-v5.js          v5 渲染与交互（复验终端、筛选、tabs、手风琴、TOC、mega、rail、count-up、reveal、deep link）
+├─ feed.xml            RSS 2.0（由 tools/build-feed.mjs 从 site-data.js 生成）
+├─ tools/build-feed.mjs  RSS 生成脚本（零依赖，可选运行）
 ├─ assets/omni/        5 张真实 OMNI 截图（agents / approval / tasks / digest / chat）
 ├─ CNAME               自定义域名（aetherj.xin）
 ├─ 404.html            自定义 404 页（GitHub Pages 自动使用）
 ├─ sitemap.xml / robots.txt / .nojekyll
 ├─ README.md           本文件
-└─ screenshots/        实测截图（d-v4-* 桌面 1440×900；m-v4-* 移动 390×844）
+└─ screenshots/        实测截图（d-v4-* / m-v4-* 旧版；d-v5-* / t-v5-* / m-v5-* 本次；d-* / m-* / live-* 为 TrustGate / MCP 审计归档）
 ```
 
 ### 打开 / 部署
@@ -118,15 +146,20 @@ python -m http.server 8080   # http://localhost:8080
 
 | 你想改什么 | 怎么做 | 耗时 |
 | --- | --- | --- |
+| **写 Devlog / Changelog / Roadmap** | 改 `site-data.js` → 可选 `node tools/build-feed.mjs` 重新生成 `feed.xml` → push | 约 1 分钟 |
+| **加一条「数据复验」** | 在 `site-data.js` 的 `claims[]` 加一条（数字 / 口径 / 命令 / GitHub Actions 链接 / 记录值）→ push | 约 1 分钟 |
+| **开通爱发电赞助** | 把 `#support` 里的 `#afdian-slot` 占位换成真实链接 / 二维码，状态改为已开通；在 Devlog 写一条 | 约 1 分钟 |
+| **更新下一期 Devlog 日期** | 改 `site-data.js` 的 `nextDevlog`（当前 2027-01-03） | 几秒 |
 | 改文案 / 数字 / 链接 | 在 GitHub 网页打开 `index.html`（或 `README.md`）→ 铅笔图标 → 改 → **Commit changes** | 约 1 分钟上线 |
 | 改样式 / 交互 / 内容结构 | 本地改 `index.html` / `style.css` / `app.js` → 双击 `index.html` 预览 → `git add -A && git commit -m "..." && git push` | 约 1 分钟上线 |
 | 不想碰代码 | 直接把要改的内容告诉 AI（例如「把 7.2s 改成 8s」「加一节 XX」），让 AI 改并推送 | 0 操作 |
 | 更新截图 | 替换 `screenshots/` 里的 PNG（或加新图），push 即可 | 约 1 分钟上线 |
 
-**只要记住 3 件事**：
+**只要记住 4 件事**：
 1. **不要删除 `CNAME` 文件**（内容 `aetherj.xin`）——自定义域名靠它；`sitemap.xml` / `robots.txt` / `.nojekyll` 同理留着即可。
 2. 图片放 `assets/` 或 `screenshots/`，用相对路径引用（例如 `assets/omni/agents.png`）；不要引用外链资源，站点才能离线打开。
-3. 推送前可选的 10 秒自检：`node --check app.js` + 浏览器打开 `index.html` 点一遍（Gate → 片头 → 试闸门 → 试 OMNI → 结尾名片）。
+3. 推送前可选的 10 秒自检：`node --check app.js && node --check site-v5.js && node --check site-data.js` + 浏览器打开 `index.html` 点一遍（Gate → 片头 → 试闸门 → 试 OMNI → 结尾名片）。
+4. **会变的内容只改 `site-data.js`**（Devlog / Changelog / Roadmap / claims / repos / FAQ / 术语表 / 架构节点）；数字口径以页面标注为准（ATS 2,183；2 skipped；agent-deal 覆盖率未重测）。
 
 > 目录里的 `404.html` 是自定义 404 页（GitHub Pages 自动使用）；`screenshots/`、`README.md` 不会影响站点运行，只是文档与归档。
 
@@ -149,6 +182,14 @@ python -m http.server 8080   # http://localhost:8080
 
 ## 五、实测（Windows 11 · Edge 158 无头 · 真实 GPU ANGLE/D3D11）
 
+### v5（2026-12-20，1440×900 / 1024×768 / 390×844）
+
+- 31 个 `<section>`（10 旧 + 20 新 + End）；动态渲染：wall 6 / claims 11 / repos 14 / devlog 6 / changelog 7 / roadmap 7+6+6 / faq 8 / glossary 13 / arch 10 节点 / TOC 30 项。
+- 交互：Mega Menu 开合与跳转；claims 筛选（TrustGate 4 项）+ 切换 + 终端逐字 / 跳过 / 复制；repos 筛选；devlog 标签筛选（TrustGate 2 条）；changelog 筛选（OMNI 1 条）；架构节点切换（receipt → 详情）；tabs 点击 + 方向键；FAQ / 威胁手风琴（互斥）；邮箱 / 命令复制；移动端「目录」打开 → 点 `#devlog` → 关闭并跳转；深链 `#faq` 落点 0px；reduced-motion 下数字直接终值、终端直接完整、reveal 无位移。
+- 无 console error、无 404 资源请求；1440 / 1024 / 390 停稳后 `scrollWidth === innerWidth`；全页 reveal 走完后无未显示项；Home 状态滚动长任务 0 个（>50ms）；片头长任务为 v4 既有（headless 下 WebGL 编译），v5 未新增（对照测试：v4 3.6s / v5 0.88s，均发生在片头阶段）。
+- 说明：极限滚动时 headless 移动端模拟偶尔短暂报告布局视口宽度波动（扫描未发现未裁剪的溢出元素；停稳与截图为 390/390）；真实触屏滚动不受自定义 wheel 逻辑影响。
+
+
 - 1440×900 与 390×844：**无 JS 报错、无横向溢出**（`scrollWidth === innerWidth`，全页滚动过一遍）。
 - 虚拟体验（桌面 + 移动）：
   - 滚动到 `#omni-demo` → 输入框自动出现 `你是什么？` → 自动发送 → 回复 + 能力卡；随后 `你能干什么？` → 回复 + 6 卡；提示「现在轮到你」；
@@ -170,6 +211,11 @@ python -m http.server 8080   # http://localhost:8080
 - ATS V1 四个组件均为参考实现，未经第三方审计；agent-deal 覆盖率本轮未重测。
 - 证据链：一致性 ≠ 签发者诚实；TSA 为 pinned key 测试 TSA（不做 X.509 链/CRL 校验）；多签是 m-of-n 而非 FROST；无 gossip / 公共透明日志。
 - 页面没有虚构客户、融资、认证、用户量或生产使用数据；`agent-ada`、`alice@example.com`、`a91f…4c2e`、`c03e…9f11` 等为说明性示例。
+- **v5 的 Devlog / Changelog / Roadmap 是手写维护**：截至 2026-12-20 共 6 条 Devlog；更新节奏是承诺，不是自动生成；若停更，日志会显示停滞——这正是公开日志的意义。
+- **v5 的复验面板不在浏览器里跑测试**：它打开真实 GitHub Actions / 结果文件，或给出可复制命令；终端输出明确标注「README / CI 记录值」或「本机实测输出」；数字口径以页面标注为准（2,183；2 skipped；agent-deal 覆盖率未重测）。
+- **支持 / 赞助占位**：爱发电创作者申请中，通道暂未开通；`#afdian-slot` 是占位，不是付款入口；开通前请勿通过非本页公布的渠道付款。
+- **架构图是职责图，不是部署拓扑**；各仓库可单独采用。
+- v5 的 FAQ 许可说明：Apache-2.0 / MIT；可商用（按许可证），但全部参考实现、未经第三方审计，不提供担保 / 合规认证。
 
 ---
 

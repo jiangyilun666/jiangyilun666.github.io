@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Trust OS · Devlog &amp; Changelog — Aether_J</title>
+  <link>https://aetherj.xin/</link>
+  <atom:link href="https://aetherj.xin/feed.xml" rel="self" type="application/rss+xml" />
+  <description>ATS V1 / OMNI / TrustGate / 证据链：开发日志与更新日志。还在做，就写下来；每个数字都能点开复验。</description>
+  <language>zh-CN</language>
+  <lastBuildDate>Sun, 20 Dec 2026 04:00:00 GMT</lastBuildDate>
+  <generator>tools/build-feed.mjs</generator>
+  <item>
+    <title>[Devlog] 接上真实 MCP 客户端：README 里没写够的「第一个坑」</title>
+    <link>https://aetherj.xin/#devlog</link>
+    <guid isPermaLink="false">aetherj.xin/devlog/dev-real-mcp</guid>
+    <pubDate>Sun, 20 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Devlog</category>
+    <category>TrustGate</category>
+    <category>真实客户端</category>
+    <category>文档</category>
+    <description>用官方 @modelcontextprotocol/server-filesystem 实测时发现：demo 策略的工具名是合成的 filesystem.read，真实 server 是 read_file / write_file / …，在 exposeOnlyListed 下名字对不上会全部 fail-closed。当天补上真实工具策略模板 + 真实 3 调用实测（Node / Python 3/3），并把「接真实 server 的核心是写策略」写到 README 最显眼处。</description>
+  </item>
+  <item>
+    <title>[Devlog] 发布 TrustGate v0.1.0：让每个决定可重放</title>
+    <link>https://aetherj.xin/#devlog</link>
+    <guid isPermaLink="false">aetherj.xin/devlog/dev-trustgate-010</guid>
+    <pubDate>Sun, 20 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Devlog</category>
+    <category>TrustGate</category>
+    <category>发布</category>
+    <description>六层决定、审批绑定精确参数、拒绝与待审批绝不转发、Ed25519 签名证据；Node / 浏览器 + 独立 Python 验证器。合成会话 11 调用（3 allow / 6 deny / 2 approval_required）11/11 复现；7 种篡改 7/7 被拒；测试 18 → 24。决定：诚实边界写成第一等公民，不把它包装成沙箱或形式化证明。</description>
+  </item>
+  <item>
+    <title>[Devlog] MCP 工具投毒审计 Demo 上线</title>
+    <link>https://aetherj.xin/#devlog</link>
+    <guid isPermaLink="false">aetherj.xin/devlog/dev-mcp-audit</guid>
+    <pubDate>Sun, 20 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Devlog</category>
+    <category>MCP</category>
+    <category>审计</category>
+    <category>Demo</category>
+    <description>三个合成样本 + 真实跑 agent-supply：notes-mcp-pro 的 MCP 声明审计 0 errors，源码 AST 审计 4 errors + 2 条污点流。把真实结果、可验签 attestation、3 分钟（2:54）录屏做成可点开的审计台。决定：门面只讲真实输出，检测引擎与边界归 agent-supply。</description>
+  </item>
+  <item>
+    <title>[Changelog] 宣传站 aetherj.xin v5.0.0</title>
+    <link>https://aetherj.xin/#changelog</link>
+    <guid isPermaLink="false">aetherj.xin/changelog/site-v5</guid>
+    <pubDate>Sun, 20 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Changelog</category>
+    <category>本站</category>
+    <description>透明档案第二幕：20 个新区域（数据墙 / 复验面板 / 项目矩阵 / Devlog / Changelog / Roadmap / 架构图 / 对比 / 场景 / 上手 / 威胁模型 / 术语表 / FAQ / 联系 / 支持 / 贡献 + 4 个 ACT 开场）。 — Added: 数据复验面板：每条 claim 可点此打开 GitHub Actions / 复跑命令 + 终端记录值；Mega Menu、移动端「目录」、15 点章节轨、RSS feed.xml、邮件订阅入口；支持与赞助区预留爱发电占位（申请中） — Fixed: End Card 章节编号 10 → 30；导航适配 30 个区块（旧 10 章与片头保持不变） — Removed: 无</description>
+  </item>
+  <item>
+    <title>[Changelog] TrustGate v0.1.0 + Unreleased</title>
+    <link>https://aetherj.xin/#changelog</link>
+    <guid isPermaLink="false">aetherj.xin/changelog/trustgate-010</guid>
+    <pubDate>Sun, 20 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Changelog</category>
+    <category>TrustGate</category>
+    <description>MCP 信任平面第一个公开版本；同日补上真实 MCP server 实测与真实工具策略模板。 — Added: stdio MCP 网关：tools/list 过滤、tools/call 先决定再转发、拒绝 / 待审批不转发；六层策略引擎（e-stop → 目录 → 参数红线 → 跨调用污点 → 签名审批 → 放行）；审批绑定 sha256(tool + 参数指纹 + 策略摘要)；Ed25519 签名证据 trustgate.evidence/v1；Node / 浏览器 + 独立 Python 验证器；真实 filesystem server 3/3（2.5.0 18 工具 / 0.2.0 9 工具） — Fixed: 审批按签发时刻可见（否则重放第 7 条会被第 8 条才签发的审批“穿越”放行）；补充 `**/etc` 路径红线；数组参数（read_multiple_files.paths）用 regex 规则；真实 server 工具名坑：模板改为真实工具名，并修正 README 里会全军覆没的示例 — Removed: 无</description>
+  </item>
+  <item>
+    <title>[Changelog] mcp-tool-poisoning-audit Demo</title>
+    <link>https://aetherj.xin/#changelog</link>
+    <guid isPermaLink="false">aetherj.xin/changelog/mcp-audit</guid>
+    <pubDate>Sun, 20 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Changelog</category>
+    <category>Demo</category>
+    <description>MCP 工具投毒审计 Demo 上线：把「声明 vs 代码实际行为」变成可点开、可复跑、可验签的结果。 — Added: 3 个合成样本（notes-mcp / notes-mcp-pro / unsafe-ops）；notes-mcp-pro 真实输出：声明审计 0 errors、AST 4 errors、2 条污点流；可验签 attestation；在线审计台 + 2:54 录屏（真实 Demo 录屏，非动画伪造） — Fixed: 无（本仓库不改检测引擎） — Removed: 无</description>
+  </item>
+  <item>
+    <title>[Devlog] ATS V1 定版：四个仓库、2,183 个测试</title>
+    <link>https://aetherj.xin/#devlog</link>
+    <guid isPermaLink="false">aetherj.xin/devlog/dev-ats-v1</guid>
+    <pubDate>Sat, 19 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Devlog</category>
+    <category>ATS</category>
+    <category>测试</category>
+    <category>诚实</category>
+    <description>agent-contract / agent-supply / agent-sandbox / agent-deal 统一到 V1 · 1.0.0：319 + 544 + 368 + 952 = 2,183 tests（另有 2 skipped），覆盖率 97.32 / 97.77 / 97.09。决定：零运行时依赖、fail-closed、测试与覆盖率作为 CI 门禁；agent-deal 覆盖率本轮未重测，就照实写「未重测」。</description>
+  </item>
+  <item>
+    <title>[Changelog] ATS V1 1.0.0</title>
+    <link>https://aetherj.xin/#changelog</link>
+    <guid isPermaLink="false">aetherj.xin/changelog/ats-100</guid>
+    <pubDate>Sat, 19 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Changelog</category>
+    <category>ATS</category>
+    <description>四个 ATS 组件统一到 V1 · 1.0.0：契约、供应链审计、进程内沙箱、结算与争议。 — Added: agent-contract / agent-supply / agent-sandbox / agent-deal：零运行时依赖、纯标准库参考实现；合计 2,183 tests（319 + 544 + 368 + 952；2 skipped）；覆盖率 97.32 / 97.77 / 97.09；CI 门禁：测试与覆盖率（95%） — Fixed: 版本 / README 对齐 V1；agent-deal 覆盖率本轮未重测，照实标注 — Removed: 无</description>
+  </item>
+  <item>
+    <title>[Devlog] 给证据链补洞：omni-receipt 0.6.0 / omni-guard 0.3.0</title>
+    <link>https://aetherj.xin/#devlog</link>
+    <guid isPermaLink="false">aetherj.xin/devlog/dev-evidence-holes</guid>
+    <pubDate>Thu, 17 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Devlog</category>
+    <category>证据链</category>
+    <category>测试</category>
+    <description>omni-receipt 0.6.0 把 Evidence Pack 的缺口补上（真实 DER 的 RFC 3161 时间戳锚定等），wire format 1 保持兼容；omni-guard 0.3.0 把有界验证做成可发布报告（92,160 states、8/8 不变量、11,296 序列 / 45,184 转移）。决定：验证结果要能被别人读、被别人重跑。</description>
+  </item>
+  <item>
+    <title>[Changelog] omni-receipt 0.6.0</title>
+    <link>https://aetherj.xin/#changelog</link>
+    <guid isPermaLink="false">aetherj.xin/changelog/omni-receipt-060</guid>
+    <pubDate>Thu, 17 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Changelog</category>
+    <category>证据链</category>
+    <description>Preview milestone：closing the Evidence Pack holes。 — Added: RFC 3161 时间戳锚定（真实 DER 请求/响应，不再是占位）；Evidence Pack 相关校验补强 — Fixed: Evidence Pack 的若干检查缺口（见仓库 CHANGELOG） — Removed: 无</description>
+  </item>
+  <item>
+    <title>[Changelog] omni-guard 0.3.0</title>
+    <link>https://aetherj.xin/#changelog</link>
+    <guid isPermaLink="false">aetherj.xin/changelog/omni-guard-030</guid>
+    <pubDate>Thu, 17 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Changelog</category>
+    <category>证据链</category>
+    <description>把「有界验证」变成可发布的报告。 — Added: VERIFICATION.md / verification-report.json：92,160 states、8/8 不变量、11,296 序列 / 45,184 转移；可被第三方阅读与重跑的有界验证报告 — Fixed: — — Removed: 无</description>
+  </item>
+  <item>
+    <title>[Devlog] OMNI 1.0.0-alpha.1：第一个公开 alpha</title>
+    <link>https://aetherj.xin/#devlog</link>
+    <guid isPermaLink="false">aetherj.xin/devlog/dev-omni-alpha</guid>
+    <pubDate>Sun, 13 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Devlog</category>
+    <category>OMNI</category>
+    <category>发布</category>
+    <category>诚实</category>
+    <description>桌面「数字员工」预览：计划 → 预演 → 审批 → 执行 → 回执；当时 20 个测试文件 456 checks，如今是 961 assertions / 71 files、18 routes axe 0、74 张截图。决定：alpha 就直说 alpha——没有签名安装包、没有自动更新、未对真实在线服务发起调用。</description>
+  </item>
+  <item>
+    <title>[Changelog] OMNI 1.0.0-alpha.1 · preview</title>
+    <link>https://aetherj.xin/#changelog</link>
+    <guid isPermaLink="false">aetherj.xin/changelog/omni-alpha</guid>
+    <pubDate>Sun, 13 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Changelog</category>
+    <category>OMNI</category>
+    <description>第一个公开 alpha：桌面「数字员工」；alpha 之后持续删掉假实现、补真实路径（尚未发新版本号）。 — Added: 计划 → 预演 → 审批 → 执行 → 回执；高风险 / 不可逆动作等待批准；连接器 GitHub / Notion / Gitea / QQ（OneBot）；本机回环替身测试，未对真实在线服务发起调用；18 routes、74 screenshots、axe 0、首次可交互 290 ms — Fixed: 删掉假实现：Backup 的 Restore 假按钮 → 真 AES-256-GCM 快照恢复（错误口令/篡改 blob 不改工作区）；删掉假实现：Gitea「连接」假 demo 回调 → 真 PAT 校验 + 真连接器；删掉假实现：Flow 的假 tick 指标/不执行也标成功 → 真执行引擎；不假装发送微信；假截图按钮改为诚实禁用 — Removed: 假的恢复行为、假的连接成功、假的运行成功；种子里的假备份条目（44 MB 的“备份”没有数据）</description>
+  </item>
+</channel>
+</rss>
