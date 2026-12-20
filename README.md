@@ -186,8 +186,9 @@ python -m http.server 8080   # http://localhost:8080
 
 - 31 个 `<section>`（10 旧 + 20 新 + End）；动态渲染：wall 6 / claims 11 / repos 14 / devlog 6 / changelog 7 / roadmap 7+6+6 / faq 8 / glossary 13 / arch 10 节点 / TOC 30 项。
 - 交互：Mega Menu 开合与跳转；claims 筛选（TrustGate 4 项）+ 切换 + 终端逐字 / 跳过 / 复制；repos 筛选；devlog 标签筛选（TrustGate 2 条）；changelog 筛选（OMNI 1 条）；架构节点切换（receipt → 详情）；tabs 点击 + 方向键；FAQ / 威胁手风琴（互斥）；邮箱 / 命令复制；移动端「目录」打开 → 点 `#devlog` → 关闭并跳转；深链 `#faq` 落点 0px；reduced-motion 下数字直接终值、终端直接完整、reveal 无位移。
-- 无 console error、无 404 资源请求；1440 / 1024 / 390 停稳后 `scrollWidth === innerWidth`；全页 reveal 走完后无未显示项；Home 状态滚动长任务 0 个（>50ms）；片头长任务为 v4 既有（headless 下 WebGL 编译），v5 未新增（对照测试：v4 3.6s / v5 0.88s，均发生在片头阶段）。
-- 说明：极限滚动时 headless 移动端模拟偶尔短暂报告布局视口宽度波动（扫描未发现未裁剪的溢出元素；停稳与截图为 390/390）；真实触屏滚动不受自定义 wheel 逻辑影响。
+- 无 console error、无 404 资源请求；1440 / 1024 / 390 停稳后 `scrollWidth === innerWidth`；全页 reveal 走完后无未显示项。
+- **性能（live，Edge 无头，Windows 11）**：片头长任务为 v4 既有（headless 下 WebGL 编译；对照 v4 3.6s / v5 0.88s，均发生在片头阶段，v5 未新增）；Home 状态交互（Mega / claims / 终端 / FAQ / Tabs / 架构图）**0 个 >50ms 长任务**；快速程序化走页偶发 1 次 ~60ms（大图解码）；长距离平滑锚点滑动 headless 实测约 **49 fps**（真实 GPU / 正常滚动下更高）。
+- 诚实说明：① 极快程序化走页的末尾曾读到一次瞬时 `scrollWidth` 波动（停稳后恢复，v5 新区块已设 `overflow-x: clip`；未定位到持久溢出；body 已隐藏横向滚动）；② 移动端模拟中程序化平滑滚动期间偶尔短暂报告布局视口宽度波动（扫描未发现未裁剪的溢出元素；停稳与截图为 390/390）；真实触屏滚动不受自定义 wheel 逻辑影响。
 
 
 - 1440×900 与 390×844：**无 JS 报错、无横向溢出**（`scrollWidth === innerWidth`，全页滚动过一遍）。
