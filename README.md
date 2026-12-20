@@ -3,7 +3,7 @@
 为 Aether_J 的开源信任基础设施 **ATS V1** 与 **OMNI（Preview）** 制作的电影级宣传前端。
 零构建、零第三方依赖、可离线直接打开：**初始页（Gate）→ 7.2 秒电影片头 → 带「OMNI 虚拟体验」的滚动叙事正片 → 电影级结尾名片**。
 
-> **在线预览**：<https://jiangyilun666.github.io/>　·　**仓库**：<https://github.com/jiangyilun666/jiangyilun666.github.io>
+> **在线预览**：<https://aetherj.xin/>（自定义域名；旧地址 `jiangyilun666.github.io` 会自动 301 跳转）　·　**仓库**：<https://github.com/jiangyilun666/jiangyilun666.github.io>
 >
 > 本仓库即 GitHub Pages 站点源文件：`index.html` / `style.css` / `app.js` / `assets/`；推送到 `main` 后 Pages 自动重新发布。
 
