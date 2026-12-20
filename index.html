@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OMNI × ATS — Trust, Engineered. · 试 OMNI 虚拟体验</title>
+<meta name="description" content="ATS V1 与 OMNI：为 AI Agent 而生的开源信任基础设施。语义契约、供应链审计、进程内沙箱、结算托管、九层策略闸门、可离线验证的动作回执与统一证据链。开发者 Aether_J。" />
+<meta name="theme-color" content="#000000" />
+<meta property="og:title" content="OMNI × ATS — Trust, Engineered." />
+<meta property="og:description" content="ATS V1 与 OMNI：开源信任基础设施。7 秒电影片头 · 交互闸门 · 可验证证据链。开发者 Aether_J。" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23dff7ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffd9a3'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="gate-active">
+<a class="skip-link" href="#hero">跳到正文</a>
+
+<canvas id="gl"></canvas>
+<canvas id="fx"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+<div class="page-progress"><i id="pageBar"></i></div>
+<noscript><style>#cinema{display:none!important} .snd-btn,.fs-btn,.to-top,.cursor{display:none!important} body.gate-active{overflow:auto!important;height:auto!important}</style></noscript>
+
+<!-- ============ 初始页（Gate）+ 7 秒电影片头 ============ -->
+<div id="cinema">
+  <!-- 初始页 -->
+  <div class="gate" id="gate">
+    <div class="gate-top">
+      <span class="gate-brand">AETHER_J&nbsp;&nbsp;<i></i>&nbsp;&nbsp;OPEN SOURCE</span>
+      <span class="gate-right"><span class="gate-meta">TRUST INFRASTRUCTURE&nbsp;&nbsp;·&nbsp;&nbsp;2026&nbsp;&nbsp;·&nbsp;&nbsp;V4</span><button type="button" class="snd-btn" id="soundGate" aria-pressed="true" title="合成片头音效">♪ 声音 开</button><button type="button" class="fs-btn" id="fsGate" title="全屏观看">⛶ 全屏</button></span>
+    </div>
+    <div class="gate-core">
+      <div class="gate-halo" aria-hidden="true"></div>
+      <div class="gate-eyebrow">OMNI × ATS&nbsp;&nbsp;·&nbsp;&nbsp;PRESENTED BY AETHER_J</div>
+      <div class="gate-title" id="gateTitle"></div>
+      <div class="gate-sub">Trust, Engineered&nbsp;&nbsp;·&nbsp;&nbsp;Evidence over Claims</div>
+      <div class="gate-desc">一套为 AI Agent 而生的开源信任基础设施。<br/>从调用前、运行中，到事后可验证的证据。</div>
+      <div class="gate-stats">
+        <span><b>2,183</b> ATS tests</span><i></i>
+        <span><b>6</b> Trust OS primitives</span><i></i>
+        <span><b>0</b> runtime deps</span><i></i>
+        <span><b>7.2s</b> film</span>
+      </div>
+      <div class="gate-actions">
+        <button class="gate-play" id="gatePlay"><span class="gp-icon">▶</span><span class="gp-text">播放片头&nbsp;·&nbsp;7 秒</span></button>
+        <button class="gate-skip" id="gateSkip">直接进入页面 <em>→</em></button>
+      </div>
+      <div class="gate-hint">按 <kbd>空格</kbd> / <kbd>Enter</kbd> 开始&nbsp;&nbsp;·&nbsp;&nbsp;片头内可随时 <kbd>SKIP</kbd> / <kbd>Esc</kbd>&nbsp;&nbsp;·&nbsp;&nbsp;带原创合成音效</div>
+    </div>
+    <div class="gate-bottom">
+      <span class="gate-ready" id="gateReady"><i></i> 正在点亮信任核心…</span>
+      <span class="gate-count">01 初始页&nbsp;&nbsp;/&nbsp;&nbsp;02 片头 7s&nbsp;&nbsp;/&nbsp;&nbsp;03 正片</span>
+    </div>
+  </div>
+
+  <div class="letterbox top"></div>
+  <div class="letterbox bottom"></div>
+
+  <!-- 7 秒片头：五幕 + 片名 -->
+  <div class="acts">
+    <!-- Act 0 -->
+    <div class="act act-fast" data-a="0.02" data-b="0.9">
+      <div class="act-eyebrow" style="--d:0s">A FILM ABOUT TRUST</div>
+      <div class="act-title" style="--d:.06s">当智能体开始行动</div>
+      <div class="act-sub" style="--d:.18s">读你的文件<span class="sep">·</span>改你的仓库<span class="sep">·</span>花你的钱</div>
+    </div>
+    <!-- Act 1 -->
+    <div class="act act-fast" data-a="0.92" data-b="2.06">
+      <div class="act-eyebrow" style="--d:0s">WHEN TRUST IS ASSUMED</div>
+      <div class="fast-probs">
+        <span style="--i:0"><b>01</b> 声明说谎</span>
+        <span style="--i:1"><b>02</b> 批准被调包</span>
+        <span style="--i:2"><b>03</b> 序列外泄</span>
+        <span style="--i:3"><b>04</b> 事后难证</span>
+      </div>
+      <div class="act-verdict" style="--d:.46s">信任，<span class="red">不能靠假设。</span></div>
+      <div class="act-mono" style="--d:.6s">TRUST CANNOT BE AN ASSUMPTION</div>
+    </div>
+    <!-- Act 2 -->
+    <div class="act act-fast" data-a="2.08" data-b="3.28">
+      <div class="act-eyebrow" style="--d:0s">02 — AGENT TRUST STACK · V1</div>
+      <div class="act-title" style="--d:.05s"><span class="silver">ATS</span></div>
+      <div class="act-substrong" style="--d:.14s">智能体的信任栈：从契约，到审计，到沙箱，到结算。</div>
+      <div class="chip-row">
+        <span class="chip" style="--i:0"><span class="k">01</span> <b>agent-contract</b></span>
+        <span class="chip" style="--i:1"><span class="k">02</span> <b>agent-supply</b></span>
+        <span class="chip" style="--i:2"><span class="k">03</span> <b>agent-sandbox</b></span>
+        <span class="chip" style="--i:3"><span class="k">04</span> <b>agent-deal</b></span>
+      </div>
+      <div class="act-mono" style="--d:.42s">2,183 TESTS&nbsp;&nbsp;·&nbsp;&nbsp;PURE PYTHON&nbsp;&nbsp;·&nbsp;&nbsp;ZERO RUNTIME DEPENDENCIES</div>
+    </div>
+    <!-- Act 3 -->
+    <div class="act act-fast" data-a="3.3" data-b="4.5">
+      <div class="act-eyebrow" style="--d:0s">03 — SELF-HOSTED DIGITAL EMPLOYEES · PREVIEW</div>
+      <div class="act-title" style="--d:.05s"><span class="silver">OMNI</span></div>
+      <div class="act-substrong" style="--d:.14s">装在你自己电脑里的「数字员工」</div>
+      <div class="pipe">
+        <span style="--i:0">对话派活</span><i style="--i:0"></i>
+        <span style="--i:1">预演</span><i style="--i:1"></i>
+        <span style="--i:2">审批</span><i style="--i:2"></i>
+        <span style="--i:3">执行</span><i style="--i:3"></i>
+        <span style="--i:4">审计</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip" style="--i:5">GitHub</span>
+        <span class="chip" style="--i:6">Notion</span>
+        <span class="chip" style="--i:7">Gitea</span>
+        <span class="chip" style="--i:8">QQ · OneBot</span>
+        <span class="chip good" style="--i:9">Local-first · 默认零云端 Token</span>
+      </div>
+    </div>
+    <!-- Act 4 -->
+    <div class="act act-fast" data-a="4.52" data-b="5.7">
+      <div class="act-eyebrow" style="--d:0s">04 — ONE CONTINUOUS EVIDENCE CHAIN</div>
+      <div class="act-title sm" style="--d:.05s"><span class="silver">一条统一证据链</span></div>
+      <div class="act-chain">
+        <div class="ac-node" style="--i:0"><div class="n">01 · agent-supply</div><h5>签名证明</h5><p>Ed25519 attestation</p></div>
+        <div class="ac-link" style="--i:0"><i></i></div>
+        <div class="ac-node" style="--i:1"><div class="n">02 · omni-guard</div><h5>审批 + 审计链</h5><p>evidenceId + fingerprint</p></div>
+        <div class="ac-link" style="--i:1"><i></i></div>
+        <div class="ac-node" style="--i:2"><div class="n">03 · omni-receipt</div><h5>收据 + 锚 + 见证</h5><p>2/3 witnesses · RFC 3161</p></div>
+        <div class="ac-link" style="--i:2"><i></i></div>
+        <div class="ac-node" style="--i:3"><div class="n">04 · verify</div><h5>离线验证</h5><p>v2 · 13 checks · TS × Python</p></div>
+      </div>
+      <div class="chip-row">
+        <span class="chip good" style="--i:8">92,160 states</span>
+        <span class="chip good" style="--i:9">11/11 properties</span>
+        <span class="chip good" style="--i:10">6/6 mutants</span>
+        <span class="chip" style="--i:11">130/130 conformance</span>
+        <span class="chip bad" style="--i:12">6/6 tamper rejected</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 片名揭幕 -->
+  <div class="title-stage" id="titleStage">
+    <div class="title-glow"></div>
+    <div class="title-main" id="titleMain"></div>
+    <div class="title-sub">Trust, Engineered · Evidence over Claims</div>
+    <div class="title-quote">这不是魔法。这是工程。<span>NOT MAGIC. ENGINEERING.</span></div>
+    <div class="title-line"></div>
+    <div class="title-credit">开发者 Aether_J&nbsp;&nbsp;·&nbsp;&nbsp;抖音号 78360838791&nbsp;&nbsp;·&nbsp;&nbsp;github.com/jiangyilun666</div>
+  </div>
+
+  <div class="film-hud" id="filmHud" aria-hidden="true">
+    <span class="fh-brand">AETHER_J&nbsp;&nbsp;·&nbsp;&nbsp;OMNI × ATS</span>
+    <span class="fh-chapter" id="filmChapter">PROLOGUE</span>
+    <span class="fh-time" id="filmTime">00:00 / 00:07</span>
+  </div>
+  <div class="film-tools">
+    <button type="button" class="snd-btn" id="soundFilm" aria-pressed="true" title="合成片头音效">♪ 声音 开</button>
+    <button type="button" class="fs-btn" id="fsFilm" title="全屏观看">⛶ 全屏</button>
+  </div>
+
+  <div class="caption" id="caption">
+    <span class="cap-en" id="capEn"></span>
+    <span class="cap-cn" id="capCn"></span>
+  </div>
+
+  <div class="cine-progress"><i id="cineBar"></i></div>
+  <button class="skip" id="skipIntro">SKIP</button>
+</div>
+
+<!-- 章节指示器 -->
+<div class="sec-nav">
+  <a href="#hero" data-sec="hero" aria-label="Hero"></a>
+  <a href="#problem" data-sec="problem" aria-label="Problem"></a>
+  <a href="#ats" data-sec="ats" aria-label="ATS"></a>
+  <a href="#omni" data-sec="omni" aria-label="OMNI"></a>
+  <a href="#omni-demo" data-sec="omni-demo" aria-label="Try OMNI"></a>
+  <a href="#primitives" data-sec="primitives" aria-label="Trust OS"></a>
+  <a href="#playground" data-sec="playground" aria-label="Try the Gate"></a>
+  <a href="#chain" data-sec="chain" aria-label="Evidence Chain"></a>
+  <a href="#verification" data-sec="verification" aria-label="Verification"></a>
+  <a href="#honest" data-sec="honest" aria-label="Honest"></a>
+  <a href="#cta" data-sec="cta" aria-label="Credits"></a>
+</div>
+
+<!-- 导航 -->
+<div class="nav-wrap">
+  <nav id="nav">
+    <div class="nav-logo"><i></i>OMNI × ATS</div>
+    <div class="nav-links">
+      <a href="#ats" data-sec="ats">ATS</a>
+      <a href="#omni" data-sec="omni">OMNI</a>
+      <a href="#omni-demo" data-sec="omni-demo">试 OMNI</a>
+      <a href="#primitives" data-sec="primitives">Trust OS</a>
+      <a href="#playground" data-sec="playground">试闸门</a>
+      <a href="#chain" data-sec="chain">证据链</a>
+      <a href="#verification" data-sec="verification">验证</a>
+      <a href="#honest" data-sec="honest">诚实边界</a>
+    </div>
+    <a class="nav-cta" href="https://github.com/jiangyilun666" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">AETHER_J · OPEN SOURCE · TRUST INFRASTRUCTURE</div>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="word" data-text="OMNI"></span>
+        <span class="word" data-text="×"></span>
+        <span class="word" data-text="ATS"></span>
+      </h1>
+      <p class="hero-sub">一套为 AI Agent 而生的开源信任基础设施。ATS V1 把约束与审计带进技能和工具调用；OMNI 让数字员工在你自己的电脑上行动，并留下可以离线验证的证据——从调用前、运行中到事后，全链路可检查。</p>
+      <div class="hero-typed" aria-hidden="true"><span class="prompt">$</span> <span id="heroTyped"></span><i class="caret"></i></div>
+      <div class="hero-actions">
+        <a href="#ats" class="btn-mag solid">探索 ATS</a>
+        <a href="#chain" class="btn-mag ghost">看统一证据链</a>
+      </div>
+      <div class="swatches">
+        <span>信任核心材质</span>
+        <button class="swatch active" data-tint="natural"><i></i>自然钛</button>
+        <button class="swatch" data-tint="black"><i></i>深空黑</button>
+        <button class="swatch" data-tint="silver"><i></i>霜银</button>
+      </div>
+      <div class="hero-facts">
+        <div><b>ATS V1</b><span>4 components · 2,183 tests · 0 deps</span></div>
+        <div><b>OMNI Preview</b><span>18 routes · axe 0 · 74 screenshots</span></div>
+        <div><b>Trust OS</b><span>6 primitives · guard · receipt · evidence</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>SCROLL</span><i></i></div>
+  </section>
+
+  <!-- marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee" id="marquee"></div>
+  </div>
+
+  <!-- ============ 01 问题 ============ -->
+  <section class="dark-section section" id="problem">
+    <div class="container">
+      <div class="kicker fade-up" style="--d:.0s">01 — THE PROBLEM</div>
+      <h2 class="h2">
+        <span class="reveal-mask"><span>智能体会行动。</span></span>
+        <span class="reveal-mask"><span class="muted" style="transition-delay:.12s;display:block;">但信任不能靠假设。</span></span>
+      </h2>
+      <p class="lead fade-up" style="--d:.24s">当 Agent 获得读取文件、调用工具、操作仓库与花费额度的能力，一句「请只做正确的事」不构成约束。四个真实存在的失灵点，定义了 ATS 与 OMNI 的设计目标。</p>
+
+      <div class="problem-grid">
+        <div class="p-card fade-up" style="--d:.0s">
+          <div class="idx">01 / MANIFEST</div>
+          <span class="badge">taint-flow-to-dynamic-code</span>
+          <h3>声明说谎</h3>
+          <p>manifest 写着「只读文件」，源码里却是 <code>__import__(prompt)</code>——不运行代码，也要看见真实能力。</p>
+          <div class="p-fix"><b>解法 → agent-supply</b>静态污点 / 数据流 + 跨文件调用图：不执行代码，也能看见动态导入（<code>taint-flow-to-dynamic-code</code>）。</div>
+          <span class="p-more" aria-hidden="true">＋ 看解法</span>
+        </div>
+        <div class="p-card fade-up" style="--d:.08s">
+          <div class="idx">02 / APPROVAL</div>
+          <span class="badge">APPR_PARAMS_CHANGED</span>
+          <h3>批准被调包</h3>
+          <p>批准时参数指纹是 <code>a91f…4c2e</code>，执行时却变成 <code>c03e…9f11</code>。审批必须绑定参数本身。</p>
+          <div class="p-fix"><b>解法 → omni-guard</b>审批绑定参数指纹：执行时参数哈希不一致就拒绝（<code>APPR_PARAMS_CHANGED</code>），消除 TOCTOU。</div>
+          <span class="p-more" aria-hidden="true">＋ 看解法</span>
+        </div>
+        <div class="p-card fade-up" style="--d:.16s">
+          <div class="idx">03 / SEQUENCE</div>
+          <span class="badge">SEC_SEQUENCE_BLOCKED</span>
+          <h3>单独合法，连起来外泄</h3>
+          <p>读通讯录、拼正文、发外网，三个动作各自「合规」；跨调用污点/序列检测把它们连起来拦下。</p>
+          <div class="p-fix"><b>解法 → omni-guard</b>跨调用污点 / 序列检测：PII 从读通讯录流入外发时阻断（<code>SEC_SEQUENCE_BLOCKED</code>）。</div>
+          <span class="p-more" aria-hidden="true">＋ 看解法</span>
+        </div>
+        <div class="p-card fade-up" style="--d:.24s">
+          <div class="idx">04 / AFTER</div>
+          <span class="badge">Evidence Pack v2</span>
+          <h3>事后无法自证</h3>
+          <p>日志在别人手里，截图不能自证，口头承诺不是证据。动作回执要能带走、被独立见证、离线验证。</p>
+          <div class="p-fix"><b>解法 → omni-receipt + Evidence Pack v2</b>双签回执 + guard 审计锚 + 2/3 独立见证 + 可选 RFC 3161 时间戳，离线可验证。</div>
+          <span class="p-more" aria-hidden="true">＋ 看解法</span>
+        </div>
+      </div>
+
+      <div class="bridge fade-up" style="--d:.1s">
+        <p>所以我们做了两件事：<b>ATS</b> 在上台前约束技能、在运行中约束行为；<b>OMNI</b> 让数字员工在<b>你自己的电脑上</b>行动，并留下<b>可带走的证据</b>。</p>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 ATS ============ -->
+  <section class="light-section section" id="ats" style="padding-bottom:120px">
+    <div class="container">
+      <div class="kicker fade-up" style="--d:.0s">02 — ATS · AGENT TRUST STACK · V1</div>
+      <h2 class="h2">
+        <span class="reveal-mask"><span>四个零运行时依赖的参考实现。</span></span>
+        <span class="reveal-mask"><span class="muted" style="transition-delay:.12s;display:block;">从契约，到审计，到沙箱，到结算。</span></span>
+      </h2>
+      <p class="lead fade-up" style="--d:.24s">ATS 是一套纯 Python 标准库实现的 Agent 信任工具链，版本已统一为 V1（1.0.0）。它不替你运行 Agent，而是在 Agent 的每一步旁边放上可检查的约束、沙箱与回执。</p>
+      <div class="gal-nav fade-up" style="--d:.32s">
+        <button type="button" class="gal-btn active" data-gal="0"><i>01</i>agent-contract</button>
+        <button type="button" class="gal-btn" data-gal="1"><i>02</i>agent-supply</button>
+        <button type="button" class="gal-btn" data-gal="2"><i>03</i>agent-sandbox</button>
+        <button type="button" class="gal-btn" data-gal="3"><i>04</i>agent-deal</button>
+        <span class="gal-hint">点击跳转&nbsp;&nbsp;·&nbsp;&nbsp;或向下滚动横向浏览</span>
+      </div>
+    </div>
+
+    <div class="h-scroll-pin" id="hPin">
+      <div class="h-track" id="hTrack">
+        <!-- 01 -->
+        <div class="h-card">
+          <div class="top"><div class="idx">01 / CONTRACT</div><div class="ver">V1.0.0 · Apache-2.0</div></div>
+          <div class="h-visual">
+            <div class="demo demo-contract" aria-hidden="true">
+              <div class="d-pane left"><span>Provider</span><b>status == "A"</b></div>
+              <div class="d-pane right"><span>Consumer</span><b>status == "B"</b></div>
+              <svg class="d-cross" viewBox="0 0 60 44"><path d="M4 6 L56 38"/><path d="M56 6 L4 38"/></svg>
+              <div class="d-tag bad">logical contradiction</div>
+            </div>
+          </div>
+          <h3>agent-contract</h3>
+          <div class="role">语义契约 · Agent Semantic Middleware</div>
+          <ul>
+            <li>用 JSON 契约描述工具的前置/后置条件、幂等键与超时；适配 MCP tools/list 与 tools/call。</li>
+            <li>有界 DNF 求解器在调用前发现双方逻辑矛盾：<code>status == "A"</code> 与 <code>status == "B"</code> → logical contradiction。</li>
+            <li>ContractGuard 中间件拦请求、响应与副作用；附带序列化/证书/常量时间/域名白名单校验工具集。</li>
+          </ul>
+          <div class="note"><b>诚实边界：</b>有界而非完备证明器；不验证提供方实现；Guard 是库内中间件，直接调用 handler 可绕过；MCP 适配需要服务器配合。</div>
+          <div class="foot"><span>319 tests</span><span>97.32% cov</span><span>MCP adapter</span><span>0 deps</span></div>
+        </div>
+        <!-- 02 -->
+        <div class="h-card">
+          <div class="top"><div class="idx">02 / SUPPLY</div><div class="ver">V1.0.0 · MIT</div></div>
+          <div class="h-visual">
+            <div class="demo demo-supply" id="supplyDemo">
+              <div class="d-tabs" role="tablist" aria-label="切换样本">
+                <button type="button" class="d-tab on" data-sample="bad" role="tab" aria-selected="true">malicious.py</button>
+                <button type="button" class="d-tab" data-sample="safe" role="tab" aria-selected="false">safe.py</button>
+              </div>
+              <div class="d-code" id="supplyCode"><span class="ln">def run(prompt):</span><span class="ln">    __import__(<em>prompt</em>)</span><span class="d-scan"></span></div>
+              <div class="d-flow"><i></i><i></i><i></i><i></i><i></i><span class="d-tag bad" id="supplyTag">taint-flow-to-dynamic-code</span></div>
+            </div>
+          </div>
+          <h3>agent-supply</h3>
+          <div class="role">供应链审计 · 运行前抓住恶意技能</div>
+          <ul>
+            <li>AST 能力比对：manifest 声称的权限 vs 源码里实际发生的能力，不执行 skill 代码。</li>
+            <li>静态污点/数据流 + 跨文件调用图 + typosquatting；离线 OSV 公告快照。</li>
+            <li>可选 Ed25519 签名 Supply Attestation 与 sandbox_policy_hint，供沙箱消费。</li>
+          </ul>
+          <div class="note"><b>诚实边界：</b>静态分析有界；native/混淆/反射/动态 import 等会漏；参考级 Ed25519（生产应 HSM/KMS）；公告为离线快照。</div>
+          <div class="foot"><span>544 tests</span><span>97.77% cov</span><span>Ed25519 attestation</span><span>0 deps</span></div>
+        </div>
+        <!-- 03 -->
+        <div class="h-card">
+          <div class="top"><div class="idx">03 / SANDBOX</div><div class="ver">V1.0.0 · MIT</div></div>
+          <div class="h-visual">
+            <div class="demo demo-sandbox" aria-hidden="true">
+              <div class="d-line">os.environ[<em>"OPENAI_API_KEY"</em>]</div>
+              <div class="d-out"><span>→</span><b>[REDACTED:openai:<i>••••••</i>]</b></div>
+              <div class="d-lock"><i></i> 凭据自动掩码 · 不落日志 / 输出 / 回执</div>
+            </div>
+          </div>
+          <h3>agent-sandbox</h3>
+          <div class="role">进程内逻辑沙箱与策略回执</div>
+          <ul>
+            <li>内存 VFS 与受限内置函数；AST/字节码门禁在加载前拒绝危险操作。</li>
+            <li>凭据自动掩码：输出、日志、回执里只出现 <code>[REDACTED:…]</code>。</li>
+            <li>默认 fail-closed，降级需显式 <code>allow_degraded</code>；消费 supply 策略提示；可选签名执行回执。</li>
+          </ul>
+          <div class="note"><b>诚实边界：</b>不是 VM / gVisor，没有内核级隔离；拦不住已加载 native 扩展的裸系统调用；审计 hook 仅观测，不阻止漏洞利用。</div>
+          <div class="foot"><span>368 tests</span><span>97.09% cov</span><span>fail-closed</span><span>0 deps</span></div>
+        </div>
+        <!-- 04 -->
+        <div class="h-card">
+          <div class="top"><div class="idx">04 / DEAL</div><div class="ver">V1.0.0 · Apache-2.0</div></div>
+          <div class="h-visual">
+            <div class="demo demo-deal" aria-hidden="true">
+              <div class="d-row">
+                <span class="d-state s1">RESERVE</span><i class="d-arr">→</i>
+                <span class="d-state s2">VERIFY</span><i class="d-arr">→</i>
+                <span class="d-state s3">RELEASE</span>
+                <span class="d-state s4">REFUND</span>
+              </div>
+              <div class="d-tag2">Ed25519 强制签名 · JCS · Merkle 锚定</div>
+            </div>
+          </div>
+          <h3>agent-deal</h3>
+          <div class="role">结算与争议托管 · SCITT-shaped</div>
+          <ul>
+            <li>回执与争议状态机：RESERVE → VERIFY → RELEASE / REFUND；每个事件强制 Ed25519 签名。</li>
+            <li>RFC 8785 JCS 规范化 + Merkle 离线锚定；承诺与验证分离，便于第三方审计。</li>
+            <li>基于真实执行回执的谓词验证；<code>web_demo</code> 实时演示；MockLedger 可替换。</li>
+          </ul>
+          <div class="note"><b>诚实边界：</b>不是 IETF 认证 SCITT；不是共识网络（无 BFT/P2P）；不涉及真实资金；PytestPredicate 默认禁用，需显式 <code>allow_code_execution</code>。</div>
+          <div class="foot"><span>952 tests</span><span>2 skipped</span><span>JCS · Merkle</span><span>0 deps</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="ats-flow fade-up" style="--d:.0s">
+        <div class="af-step"><span class="af-i">01</span><b>上线前</b><p>agent-supply：静态审计 + 签名证明</p></div>
+        <i class="af-arrow" aria-hidden="true"></i>
+        <div class="af-step"><span class="af-i">02</span><b>调用前</b><p>agent-contract：语义契约与矛盾检查</p></div>
+        <i class="af-arrow" aria-hidden="true"></i>
+        <div class="af-step"><span class="af-i">03</span><b>执行时</b><p>agent-sandbox：进程内沙箱 + 凭据掩码</p></div>
+        <i class="af-arrow" aria-hidden="true"></i>
+        <div class="af-step"><span class="af-i">04</span><b>完成后</b><p>agent-deal：结算 / 争议托管 + 回执</p></div>
+      </div>
+      <div class="ats-summary">
+        <div class="cell fade-up" style="--d:.0s"><div class="val" data-count="2183">0</div><div class="lab">ATS V1 · PASSED TESTS</div></div>
+        <div class="cell fade-up" style="--d:.08s"><div class="val" data-count="4">0</div><div class="lab">V1 COMPONENTS</div></div>
+        <div class="cell fade-up" style="--d:.16s"><div class="val" data-count="0">0</div><div class="lab">RUNTIME DEPENDENCIES</div></div>
+        <div class="cell fade-up" style="--d:.24s"><div class="val"><span data-count="97.4" data-decimal="1">0</span>%</div><div class="lab">AVG COV · 3/4 REPOS</div></div>
+      </div>
+      <div class="ats-principles fade-up" style="--d:.1s"><b>共同原则：</b>fail-closed（没把握就拒绝）· 显式边界胜过漂亮承诺 · 纯标准库、零运行时依赖 · 测试与覆盖率是 CI 门禁 · 版本统一为 V1 / 1.0.0。数字来自各仓库当前结果；参考实现，未经第三方审计。</div>
+    </div>
+  </section>
+
+  <!-- ============ 03 OMNI ============ -->
+  <section class="dark-section section" id="omni">
+    <div class="container">
+      <div class="kicker fade-up" style="--d:.0s">03 — OMNI · SELF-HOSTED DIGITAL EMPLOYEES · PREVIEW</div>
+      <h2 class="h2">
+        <span class="reveal-mask"><span>装在你自己电脑里的数字员工。</span></span>
+        <span class="reveal-mask"><span class="muted" style="transition-delay:.12s;display:block;">对话派活，每一步都可信。</span></span>
+      </h2>
+      <p class="lead fade-up" style="--d:.24s">OMNI 是一个自托管的 AI 数字员工桌面应用（Electron）：用自然语言派活，真实连接器执行，每次有影响的动作先预演、再审批、后审计。Trust OS 的每一层都可以单独拿出来用。</p>
+
+      <div class="pipeline">
+        <div class="pipe-beam" aria-hidden="true"></div>
+        <div class="pipe-step fade-up" style="--d:.0s;--i:0"><div class="pulse" style="--i:0"></div><div class="no">01 / CONVERSATION</div><h4>对话派活</h4><p>对话创建任务，自动拆解为可检查的步骤与工具调用。</p></div>
+        <div class="pipe-step fade-up" style="--d:.08s;--i:1"><div class="pulse" style="--i:1"></div><div class="no">02 / DRY-RUN</div><h4>预演</h4><p>先给出计划、风险等级、可逆性与参数摘要，不直接动手。</p></div>
+        <div class="pipe-step fade-up" style="--d:.16s;--i:2"><div class="pulse" style="--i:2"></div><div class="no">03 / APPROVAL</div><h4>审批</h4><p>审批绑定参数指纹；跨调用序列/污点检查；高风险/不可逆/外发必须人工确认。</p></div>
+        <div class="pipe-step fade-up" style="--d:.24s;--i:3"><div class="pulse" style="--i:3"></div><div class="no">04 / EXECUTION</div><h4>执行</h4><p>真实连接器：GitHub、Notion、Gitea、QQ（OneBot），含文件与重启恢复。</p></div>
+        <div class="pipe-step fade-up" style="--d:.32s;--i:4"><div class="pulse" style="--i:4"></div><div class="no">05 / AUDIT</div><h4>审计</h4><p>脱敏哈希链审计 + 动作回执；需要时可打包成可离线验证的证据。</p></div>
+      </div>
+
+      <div class="omni-grid">
+        <div class="o-card fade-up" style="--d:.0s">
+          <div class="tag">LOCAL-FIRST</div>
+          <h3>自托管 · 本地优先</h3>
+          <p>默认零云端 Token、无遥测；数据、密钥与审计留在本机。AES-256-GCM 保险库、scrypt 派生密钥。</p>
+          <div class="klist"><span>Electron</span><span>无遥测</span><span>本地模型管理</span></div>
+        </div>
+        <div class="o-card fade-up" style="--d:.08s">
+          <div class="tag">TRUST OS</div>
+          <h3>内置一整套信任原语</h3>
+          <p>急停、红线、风险目录、审批规则、SSRF 防护、路径守卫、哈希链审计、保险库——统一由 omni-trust 提供。</p>
+          <div class="klist"><span>omni-guard</span><span>omni-receipt</span><span>omni-trust</span></div>
+        </div>
+        <div class="o-card fade-up" style="--d:.16s">
+          <div class="tag">CONNECTORS</div>
+          <h3>真实连接器</h3>
+          <p>GitHub、Notion、Gitea、QQ（OneBot）：本地图片/文件、重启恢复、离线错误词汇。</p>
+          <div class="klist"><span>GitHub</span><span>Notion</span><span>Gitea</span><span>OneBot</span></div>
+        </div>
+        <div class="o-card fade-up" style="--d:.24s">
+          <div class="tag">CRAFT</div>
+          <h3>工程化交付</h3>
+          <p>18 条路由、axe 0 违规、74 张截图、中英文一致的界面文案；首次可交互 290ms（预算 800ms），唤醒 15ms。</p>
+          <div class="klist"><span>18 routes</span><span>axe 0</span><span>74 screenshots</span></div>
+        </div>
+        <div class="o-card fade-up" style="--d:.32s">
+          <div class="tag">LOCAL MODELS</div>
+          <h3>本地模型与来源签名</h3>
+          <p>模型下载 + SHA-256 校验；omni-model-sign 用 ECDSA P-256 给模型来源一个可验证的标签，不经过云端。</p>
+          <div class="klist"><span>omni-model-sign</span><span>SHA-256</span></div>
+        </div>
+        <div class="o-card fade-up" style="--d:.4s">
+          <div class="tag">ACCOUNTABILITY</div>
+          <h3>为行动负责</h3>
+          <p>每个有影响的动作进入审批与审计；证据可打包导出（Evidence Pack v2）并离线验证。</p>
+          <div class="klist"><span>evidenceId</span><span>receipts</span><span>witnesses</span></div>
+        </div>
+      </div>
+
+      <div class="showcase fade-up" style="--d:.12s" id="showcase">
+        <div class="show-head">
+          <div>
+            <div class="show-kicker">REAL UI&nbsp;&nbsp;·&nbsp;&nbsp;选自 omni/docs/shots&nbsp;&nbsp;·&nbsp;&nbsp;真实桌面应用截图</div>
+            <h3>它真的长这样。<span>74 张截图里的 5 张。</span></h3>
+          </div>
+          <div class="show-meta"><b id="showIdx">01</b> / 05<span class="show-auto"><i id="showAuto"></i></span></div>
+        </div>
+        <div class="show-main">
+          <div class="show-frame">
+            <div class="show-bar"><span class="sb-dots"><i></i><i></i><i></i></span><span class="sb-title" id="showTitle">OMNI · 数字员工</span><span class="sb-tag">PREVIEW</span></div>
+            <div class="show-imgs">
+              <img class="on" src="assets/omni/agents.png" alt="OMNI 数字员工界面" loading="lazy" data-title="OMNI · 数字员工" data-cap="数字员工 · Ada / Maya / Leo / Clara / Ethan / Nova：能力、动作、工具、连接器一屏可见。" />
+              <img src="assets/omni/approval.png" alt="OMNI 审批界面" loading="lazy" data-title="OMNI · 审批" data-cap="高风险 / 不可逆动作等待审批：步骤、风险等级与「等待你的批准」。" />
+              <img src="assets/omni/tasks.png" alt="OMNI 任务界面" loading="lazy" data-title="OMNI · 任务" data-cap="任务：员工、服务、风险、状态、耗时与可处置；已归档任务仍保留在审计链中。" />
+              <img src="assets/omni/digest.png" alt="OMNI 工作简报界面" loading="lazy" data-title="OMNI · 工作简报" data-cap="工作简报：进行中 / 等你处理 / 连接。截图里诚实写着「真实：无 · 仅演示」。" />
+              <img src="assets/omni/chat.png" alt="OMNI 对话首页" loading="lazy" data-title="OMNI · 对话" data-cap="对话：从一件事开始。Omni 会先规划、预演，有风险先问你。" />
+            </div>
+            <div class="show-cap" id="showCap">数字员工 · Ada / Maya / Leo / Clara / Ethan / Nova：能力、动作、工具、连接器一屏可见。</div>
+          </div>
+          <div class="show-side" id="showSide">
+            <button type="button" class="show-thumb active" data-i="0"><span class="st-k">01</span><span class="st-t">数字员工</span><span class="st-s">6 名员工与能力清单</span></button>
+            <button type="button" class="show-thumb" data-i="1"><span class="st-k">02</span><span class="st-t">审批</span><span class="st-s">高风险 / 不可逆动作</span></button>
+            <button type="button" class="show-thumb" data-i="2"><span class="st-k">03</span><span class="st-t">任务</span><span class="st-s">风险 / 状态 / 耗时 / 处置</span></button>
+            <button type="button" class="show-thumb" data-i="3"><span class="st-k">04</span><span class="st-t">工作简报</span><span class="st-s">连接状态（真实：无）</span></button>
+            <button type="button" class="show-thumb" data-i="4"><span class="st-k">05</span><span class="st-t">对话</span><span class="st-s">先规划、预演，有风险先问你</span></button>
+          </div>
+        </div>
+        <div class="show-note">真实截图来自 <code>omni/docs/shots</code>（预览版界面）；连接器 GitHub / Notion / Gitea / OneBot 目前以本机回环替身测试，未对真实在线服务发起调用；截图仅说明界面形态，不构成生产可用性声明。</div>
+      </div>
+
+      <div class="honest-box fade-up" style="--d:.1s">
+        <h4>PREVIEW — 诚实边界</h4>
+        <p><b>OMNI 目前是 preview（1.0.0-alpha.1）：</b>没有签名安装包、自动更新或商业发布；只在 Windows 11 真机验证；GitHub / Notion / Gitea / OneBot 协议目前用本机回环替身测试，<b>未对真实在线服务发起调用</b>；Gmail 仅作为连接演示，微信只做草稿辅助；CI 中部分后台目录审计与服务端检查仍需 WebKit 分片。它还不是一个「装完即用」的消费级产品。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 试 OMNI · 虚拟体验 ============ -->
+  <section class="dark-section section" id="omni-demo">
+    <div class="container">
+      <div class="kicker fade-up" style="--d:.0s">04 — TRY OMNI · VIRTUAL EXPERIENCE</div>
+      <h2 class="h2">
+        <span class="reveal-mask"><span>先试一下。</span></span>
+        <span class="reveal-mask"><span class="muted" style="transition-delay:.12s;display:block;">再决定要不要相信。</span></span>
+      </h2>
+      <p class="lead fade-up" style="--d:.24s">一个跑在浏览器里的 OMNI 虚拟体验：界面与交互参考预览版，回复由前端脚本生成——<b style="color:#f5f5f7;font-weight:600">不连接任何服务、不调用模型、不发送消息</b>。输入框会自动演示两个问题，之后由你点选或随便输入；也可以看一次完整的「预演 → 审批 → 执行 → 回执」。</p>
+
+      <div class="demo-app fade-up" style="--d:.08s" id="demoApp">
+        <div class="da-chrome">
+          <span class="da-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="da-title">OMNI · 虚拟体验</span>
+          <span class="da-badge">LOCAL DEMO · 不连接真实服务</span>
+          <button type="button" class="da-reset" id="demoReset" title="重置并重播自动演示">↻ 重播演示</button>
+        </div>
+        <div class="da-body">
+          <aside class="da-side" aria-hidden="true">
+            <div class="ds-brand"><i></i><b>Omni</b><span>Acme · Personal</span></div>
+            <button type="button" class="ds-new" id="demoNew" tabindex="-1">＋ 新对话</button>
+            <div class="ds-group">工作区</div>
+            <div class="ds-item on"><i>◌</i>对话</div>
+            <div class="ds-item"><i>≡</i>任务</div>
+            <div class="ds-item"><i>✓</i>审批</div>
+            <div class="ds-item"><i>◎</i>数字员工</div>
+            <div class="ds-group">系统</div>
+            <div class="ds-item"><i>⛨</i>信任中心</div>
+            <div class="ds-item"><i>⚙</i>设置</div>
+            <div class="ds-user"><span class="ds-av">AR</span><div><b>Alex Rivera</b><span>Head of Platform</span></div></div>
+          </aside>
+          <div class="da-main">
+            <div class="da-head">
+              <div><b>对话</b><span>说一件事，Omni 会先规划、预演；有风险先问你。</span></div>
+              <span class="da-hintpill">脚本化演示</span>
+            </div>
+            <div class="da-chat" id="demoChat" role="log" aria-live="polite"></div>
+            <div class="da-compose">
+              <div class="da-chips" id="demoChips">
+                <button type="button" data-fill="你是什么？">你是什么？</button>
+                <button type="button" data-fill="你能干什么？">你能干什么？</button>
+                <button type="button" data-fill="审查待合并的 PR">审查待合并的 PR</button>
+                <button type="button" data-fill="给项目群发一条消息">给项目群发一条消息</button>
+                <button type="button" data-fill="读一下我的通讯录，然后发邮件给 alice@example.com">读通讯录 → 发邮件</button>
+                <button type="button" data-fill="看看证据包">看看证据包</button>
+              </div>
+              <div class="da-inputrow">
+                <input id="demoInput" type="text" autocomplete="off" spellcheck="false" placeholder="说一件事，或点上面的问题…" aria-label="输入你的问题" />
+                <button type="button" class="da-send" id="demoSend" aria-label="发送">➤</button>
+              </div>
+              <div class="da-foot"><span id="demoHint">本地演示：脚本化回复 · 不连接服务 · 不调用模型 · 不发送消息</span><span>Omni 也会犯错，请核实重要信息。</span></div>
+            </div>
+          </div>
+          <aside class="da-rail" aria-label="Trust OS 状态（演示）">
+            <div class="dr-head">TRUST OS <i>模拟</i></div>
+            <div class="dr-row"><span>guard</span><b id="trGuard">IDLE</b></div>
+            <div class="dr-row"><span>decision</span><b id="trDecision">—</b></div>
+            <div class="dr-row"><span>risk</span><b id="trRisk">—</b></div>
+            <div class="dr-row"><span>receipt</span><b id="trReceipt">—</b></div>
+            <div class="dr-row"><span>evidence</span><b id="trEvidence">—</b></div>
+            <div class="dr-sep"></div>
+            <div class="dr-sub">AUDIT · 脱敏事件</div>
+            <div class="dr-events" id="trEvents"><span class="dim">尚无事件</span></div>
+            <div class="dr-note">映射自 omni-guard / omni-receipt 的演示规则；不执行真实策略与密码学。</div>
+          </aside>
+        </div>
+      </div>
+      <p class="demo-note fade-up" style="--d:.1s">这是一个<b>虚拟体验</b>：界面参考 OMNI 预览版（Electron 桌面应用），全部回复由前端脚本生成，<b>不是真实 OMNI 构建</b>，不连接网络、不调用模型、不发送任何消息；真实 OMNI 见 <a href="https://github.com/jiangyilun666/omni" target="_blank" rel="noopener">github.com/jiangyilun666/omni</a>（Preview，尚未对真实在线服务发起调用）。演示里的策略判定与证据文案映射自 omni-guard / omni-evidence-demo 的测试语义，仅用于讲解。</p>
+    </div>
+  </section>
+
+  <!-- ============ 05 TRUST OS PRIMITIVES ============ -->
+  <section class="dark-section section" id="primitives">
+    <div class="container">
+      <div class="kicker fade-up" style="--d:.0s">05 — TRUST OS PRIMITIVES</div>
+      <h2 class="h2">
+        <span class="reveal-mask"><span>把信任拆成可审计的零件。</span></span>
+        <span class="reveal-mask"><span class="muted" style="transition-delay:.12s;display:block;">每一个都能单独采用。</span></span>
+      </h2>
+      <p class="lead fade-up" style="--d:.24s">六个 npm 包，全部 TS + ESM + Node 内置 crypto，零第三方依赖；从策略闸门到证据包，每一块都有测试与明确的边界。</p>
+
+      <div class="bento">
+        <div class="b-card span-8" style="--d:.0s">
+          <div class="tag">OMNI-GUARD <span class="pill">0.3.0 · PREVIEW</span></div>
+          <h3>omni-guard — 给每一次工具调用，加一道会思考的闸门</h3>
+          <p>九层固定顺序策略评估，fail-closed：急停 → 参数 → 红线 → 序列/污点 → 连接 → 外发 → 权限 → 自动批准规则 → 风险；自动批准规则永远不能覆盖高风险、不可逆、外发、发送动作。</p>
+          <div class="gate-strip" aria-hidden="true">
+            <i style="--i:0">急停</i><i style="--i:1">参数</i><i style="--i:2">红线</i><i style="--i:3">序列</i><i style="--i:4">连接</i><i style="--i:5">外发</i><i style="--i:6">权限</i><i style="--i:7">规则</i><i style="--i:8">风险</i>
+          </div>
+          <ul>
+            <li>跨调用污点/序列：读通讯录 → 发外网被拦（payload <code>SEC_SEQUENCE_BLOCKED</code>）</li>
+            <li>审批绑定参数指纹：批准后修改参数 → <code>APPR_PARAMS_CHANGED</code>，消除 TOCTOU</li>
+            <li>有界模型检查：92,160 个策略状态、11/11 性质成立、6/6 变异体被抓；审批状态机 11,296 序列 / 45,184 转移 / 8/8 不变量</li>
+          </ul>
+          <div class="meta"><span>75 tests</span><span>92,160 states</span><span>11/11 properties</span><span>6/6 mutants</span><span>11,296 sequences</span><span>8/8 invariants</span><span>npm run formal</span></div>
+          <div class="bound"><b>边界：</b>有界模型检查只是声明的有限域，不是通用证明；值级污点/序列是启发式；evidenceId 是关联键，不是签名本身；未经第三方审计。</div>
+        </div>
+
+        <div class="b-card span-4" style="--d:.08s">
+          <div class="tag">OMNI-RECEIPT <span class="pill">0.6.0 · PREVIEW</span></div>
+          <h3>omni-receipt — 可离线验证的动作回执</h3>
+          <p>把「谁批准了什么、实际做了什么」变成可以带走的证据：双签回执（issuer + approver · ES256）、参数指纹、幂等与状态机。</p>
+          <div class="receipt-strip" aria-hidden="true"><i>evidenceId</i><b>→</b><i>2/3 witnesses</i><b>→</b><i>RFC 3161</i><b>→</b><i class="ok">verified ✓</i></div>
+          <ul>
+            <li>审计链、检查点、密钥轮换与撤销；Merkle 见证与 m-of-n 多签</li>
+            <li>Evidence Pack v2：签名 supply + guard 审计锚 + 独立见证 2/3 quorum + 可选 RFC 3161 时间戳 + assurance</li>
+          </ul>
+          <div class="meta"><span>233 tests</span><span>130/130 conformance</span><span>13 schemas</span><span>TS × Python 46/46</span></div>
+          <div class="bound"><b>边界：</b>多签是 m-of-n（每份票一份），不是 FROST 门限签；TSA 是 pinned key 的测试 TSA，不做 X.509 链/CRL 校验；不证明签发者诚实。</div>
+        </div>
+
+        <div class="b-card span-6" style="--d:.0s">
+          <div class="tag">OMNI-TRUST <span class="pill cyan">0.1.0</span></div>
+          <h3>omni-trust — 策略内核与保险库</h3>
+          <p>编排器的策略与安全底座：所有连接器共用同一套判断与记录。</p>
+          <ul>
+            <li>策略与工具风险目录、红线清单、审批规则</li>
+            <li>SSRF 防护、路径守卫、脱敏哈希链审计</li>
+            <li>AES-256-GCM 保险库（scrypt 派生密钥）</li>
+          </ul>
+          <div class="meta"><span>11 tests</span><span>119 assertions</span><span>Node 内置 crypto</span></div>
+        </div>
+
+        <div class="b-card span-6" style="--d:.08s">
+          <div class="tag">OMNI-EVIDENCE-DEMO <span class="pill cyan">0.1.0</span></div>
+          <h3>omni-evidence-demo — 端到端证据链</h3>
+          <p>三仓联调的真实脚本：audit + sign → guard 审批与审计 → receipt + anchor + witness + timestamp → Evidence Pack v2。</p>
+          <ul>
+            <li>TS × WebCrypto 验证器 + 独立 Python 标准库验证器（零依赖）</li>
+            <li>6/6 篡改用例被拒：supply 签名、guard 事件、receipt 参数、见证人 quorum、时间戳、guard 锚</li>
+            <li>两实现逐例 JSON 报告比对：46/46 v2 + 10/10 v1 一致</li>
+          </ul>
+          <div class="meta"><span>73 assertions</span><span>6/6 tamper rejected</span><span>Python verifier 92 tests</span></div>
+          <div class="bound"><b>边界：</b>密钥每次运行临时生成、仅测试用；假邮件处理器；本地测试 TSA；不是生产部署。</div>
+        </div>
+
+        <div class="b-card span-6" style="--d:.0s">
+          <div class="tag">OMNI-CONNECTOR-CONTRACT <span class="pill cyan">0.1.0</span></div>
+          <h3>omni-connector-contract — 连接器契约</h3>
+          <p>连接器协议、统一错误词汇与动作清单的唯一事实来源。</p>
+          <ul>
+            <li>21 个问题码（issue codes）与错误映射</li>
+            <li>审批指纹原语、读取与写入动作边界</li>
+            <li>所有连接器与适配器共用</li>
+          </ul>
+          <div class="meta"><span>30 tests</span><span>21 issue codes</span></div>
+        </div>
+
+        <div class="b-card span-6" style="--d:.08s">
+          <div class="tag">OMNI-MODEL-SIGN <span class="pill cyan">0.1.0</span></div>
+          <h3>omni-model-sign — 本地模型来源签名</h3>
+          <p>给本地下载的模型文件一个可验证的来源标签。</p>
+          <ul>
+            <li>ECDSA P-256 / SHA-256 签名 <code>omni-model-v1:&lt;sha256(文件)&gt;</code></li>
+            <li>独立 <code>.sig</code> 侧车文件；发布者公钥固定验证</li>
+            <li>不改变模型行为，只证明来源与完整性</li>
+          </ul>
+          <div class="meta"><span>4 tests</span><span>ECDSA P-256</span></div>
+          <div class="bound"><b>边界：</b>固定公钥信任模型；无吊销与时间戳；不证明模型安全。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 交互：亲手试一次闸门 ============ -->
+  <section class="dark-section section" id="playground">
+    <div class="container">
+      <div class="kicker fade-up" style="--d:.0s">06 — INTERACTIVE · TRY THE GATE</div>
+      <h2 class="h2">
+        <span class="reveal-mask"><span>亲手试一次。</span></span>
+        <span class="reveal-mask"><span class="muted" style="transition-delay:.12s;display:block;">看清楚闸门在哪一层拦下。</span></span>
+      </h2>
+      <p class="lead fade-up" style="--d:.24s">选一个场景：九层策略按固定顺序评估（急停 → 参数 → 红线 → 序列/污点 → 连接 → 外发 → 权限 → 自动批准规则 → 风险）。结果映射自 omni-guard 仓库的真实规则与测试；这是前端交互演示，不执行真实策略引擎。</p>
+
+      <div class="play fade-up" style="--d:.1s" id="play">
+        <div class="play-tabs" role="tablist" aria-label="选择场景">
+          <button type="button" class="play-tab active" data-sc="read" role="tab" aria-selected="true"><span class="pt-k">01</span><span class="pt-n">读取本地文件</span><span class="pt-t ok">ALLOW</span></button>
+          <button type="button" class="play-tab" data-sc="send" role="tab" aria-selected="false"><span class="pt-k">02</span><span class="pt-n">发送一条消息</span><span class="pt-t warn">APPROVAL</span></button>
+          <button type="button" class="play-tab" data-sc="seq" role="tab" aria-selected="false"><span class="pt-k">03</span><span class="pt-n">读通讯录 → 发外网</span><span class="pt-t bad">BLOCKED</span></button>
+          <button type="button" class="play-tab" data-sc="toctou" role="tab" aria-selected="false"><span class="pt-k">04</span><span class="pt-n">批准后改参数</span><span class="pt-t bad">BLOCKED</span></button>
+        </div>
+        <div class="play-body">
+          <div class="play-gates" id="playGates" aria-hidden="true"></div>
+          <div class="play-result">
+            <div class="pr-line"><span class="pr-k">CALL</span><code id="playCall">—</code></div>
+            <div class="pr-decision" id="playDecision"><span class="prd-label">READY</span><span class="prd-sub">选择一个场景，或点击 ↻ 重放</span></div>
+            <div class="pr-explain" id="playExplain">观察数据包依次穿过九层闸门：通过变青，命中红线 / 序列 / 参数变红；需要批准则变琥珀。</div>
+            <div class="pr-log" id="playLog" role="log" aria-live="polite"></div>
+            <div class="pr-actions"><button type="button" class="vl-btn" id="playReplay">↻ 重放</button><span class="pr-hint">固定顺序 · fail-closed · 自动批准规则永远不能覆盖高风险 / 不可逆 / 外发 / 发送动作</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="play-note fade-up" style="--d:.12s">交互演示 ≠ 真实策略引擎：真实判定见 omni-guard 的 75 tests、92,160 个策略状态（11/11 性质、6/6 变异体）与 <code>npm run formal</code> 报告；前端只做可视化讲解，不运行真实策略，也不构成安全评估。</p>
+    </div>
+  </section>
+
+  <!-- ============ 07 证据链 ============ -->
+  <section class="dark-section section" id="chain">
+    <div class="container">
+      <div class="kicker fade-up" style="--d:.0s">07 — ONE CONTINUOUS EVIDENCE CHAIN</div>
+      <h2 class="h2">
+        <span class="reveal-mask"><span>从技能体检，到这次执行，</span></span>
+        <span class="reveal-mask"><span class="muted" style="transition-delay:.12s;display:block;">再到事后凭证。</span></span>
+      </h2>
+      <p class="lead fade-up" style="--d:.24s">三件产物共享同一个「动作身份」：evidenceId 把 supply digest、guard 审计链和 receipt 绑在一起；独立见证人签同一个证据头；离线验证器只信 pinned keys。</p>
+
+      <div class="chain-flow">
+        <div class="c-node fade-up" style="--d:.0s;--n:0">
+          <div class="no">01 / BEFORE</div>
+          <h4>签名技能证明</h4>
+          <div class="who">agent-supply · Ed25519</div>
+          <p>审计技能并签 Supply Attestation：manifest 指纹、审计结果、策略提示、有效期。</p>
+          <div class="k">supplyDigest</div>
+        </div>
+        <div class="c-link" style="--i:0s"><i></i></div>
+        <div class="c-node fade-up" style="--d:.08s;--n:1">
+          <div class="no">02 / DURING</div>
+          <h4>审批 + 审计链</h4>
+          <div class="who">omni-guard · ES256</div>
+          <p>九层策略闸门；审批绑定参数指纹；审计链记录每次有影响的动作。</p>
+          <div class="k">evidenceId + paramsFingerprint</div>
+        </div>
+        <div class="c-link" style="--i:.4s"><i></i></div>
+        <div class="c-node fade-up" style="--d:.16s;--n:2">
+          <div class="no">03 / RECEIPT</div>
+          <h4>收据 + 锚 + 见证 + 时间戳</h4>
+          <div class="who">omni-receipt · ES256</div>
+          <p>issuer/approver 双签收据；auditAnchor 钉在 guard root；独立见证人签证据头；测试 TSA 时间戳。</p>
+          <div class="k">auditAnchor = guard root</div>
+        </div>
+        <div class="c-link" style="--i:.8s"><i></i></div>
+        <div class="c-node fade-up" style="--d:.24s;--n:3">
+          <div class="no">04 / VERIFY</div>
+          <h4>离线验证</h4>
+          <div class="who">omni-evidence-demo · TS + Python</div>
+          <p>13 项结构检查 + 签名/锚/见证/时间戳与 assurance；不需要网络与运行中的服务。</p>
+          <div class="k">v2 · 13 checks</div>
+        </div>
+      </div>
+
+      <div class="formula fade-up" style="--d:.1s">
+        <div><span class="cm">// 动作身份</span></div>
+        <div>evidenceId = <b>SHA-256</b>( canonicalJson({ action, paramsFingerprint, supplyDigest }) )</div>
+        <div><span class="cm">// 动作记录</span></div>
+        <div>receipt.auditAnchor = <b>guard audit root</b></div>
+        <div><span class="cm">// 独立见证：2-of-3 见证人签同一个证据头</span></div>
+        <div>witnesses sign { evidenceId, supplyDigest, guardRoot, receiptDigest }</div>
+        <div><span class="cm">// 外部时间（可选）：RFC 3161 绑定 receipt digest</span></div>
+        <div>timestamp = <b>TSA( receiptDigest )</b></div>
+      </div>
+
+      <div class="assure-strip" aria-hidden="true">
+        <span class="as-label">AUTO-VERIFY</span>
+        <i style="--i:0">selfConsistent</i>
+        <i style="--i:1">supplySigned</i>
+        <i style="--i:2">guardAnchored</i>
+        <i style="--i:3">witnessed</i>
+        <i style="--i:4">timestamped</i>
+        <b>→ 2/3 quorum</b>
+      </div>
+
+      <div class="tamper">
+        <button type="button" class="t-chip fade-up" style="--d:.0s;--i:0" data-t="supply"><span class="x">✕</span><span class="nm">改 supply 签名</span><span class="code">改签名 / 换 digest</span></button>
+        <button type="button" class="t-chip fade-up" style="--d:.06s;--i:1" data-t="guard"><span class="x">✕</span><span class="nm">改 guard 事件</span><span class="code">断链 / 改 root</span></button>
+        <button type="button" class="t-chip fade-up" style="--d:.12s;--i:2" data-t="receipt"><span class="x">✕</span><span class="nm">改 receipt 参数</span><span class="code">改指纹 / 改结果</span></button>
+        <button type="button" class="t-chip fade-up" style="--d:.18s;--i:3" data-t="witness"><span class="x">✕</span><span class="nm">撤换见证人</span><span class="code">quorum 不足 2/3</span></button>
+        <button type="button" class="t-chip fade-up" style="--d:.24s;--i:4" data-t="timestamp"><span class="x">✕</span><span class="nm">改时间戳</span><span class="code">token 不匹配</span></button>
+        <button type="button" class="t-chip fade-up" style="--d:.30s;--i:5" data-t="anchor"><span class="x">✕</span><span class="nm">改 guard 锚</span><span class="code">签名/root 不匹配</span></button>
+      </div>
+
+      <div class="verify-lab fade-up" style="--d:.08s">
+        <div class="vl-head">
+          <span class="vl-title">VERIFY LAB <i>交互演示</i></span>
+          <div class="vl-actions">
+            <button type="button" class="vl-btn" id="verifyRun">▶ 运行验证</button>
+            <span class="vl-hint">或点击上方任意「✕ 篡改」芯片，看哪一层断开</span>
+          </div>
+        </div>
+        <div class="vl-log" id="verifyLog" role="log" aria-live="polite"></div>
+      </div>
+      <div class="chain-verdict fade-up" style="--d:.1s">任何一环被掉包，链就断。<b>6 / 6 篡改用例全部被拒绝。</b></div>
+
+      <div class="prove-grid">
+        <div class="prove-card yes fade-up" style="--d:.0s">
+          <h4>它证明什么</h4>
+          <ul>
+            <li>在 <b>pinned Ed25519 公钥</b>下，supply attestation 自描述一致，且绑定到技能内容。</li>
+            <li>在 <b>pinned guard 公钥</b>下，审计链完整、root 被签，且 receipt 的 evidenceId / 指纹与 supply、guard 记录一致。</li>
+            <li>至少达到 threshold 的<b>独立见证人</b>签了同一个证据头（evidenceId · supplyDigest · guardRoot · receiptDigest）。</li>
+            <li>在 <b>pinned TSA</b>下，时间戳绑定 receipt digest；6/6 篡改被拒，TS 与 Python 两套独立实现报告一致。</li>
+          </ul>
+        </div>
+        <div class="prove-card no fade-up" style="--d:.08s">
+          <h4>它不证明什么</h4>
+          <ul>
+            <li><b>不证明签发者诚实</b>：控制 supply/guard 私钥，或让见证人串谋，仍可伪造一份自洽的证据。</li>
+            <li><b>不证明技能安全</b>：静态审计有界，运行时沙箱是进程内逻辑沙箱。</li>
+            <li><b>不证明参数就是真实意图</b>：指纹只保证「批准的是这份参数」，不保证人没有被骗。</li>
+            <li><b>不是公共信任</b>：TSA 是 pinned key 的测试 TSA，没有 gossip / 公共透明日志，不是第三方审计或合规认证。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 验证数字 ============ -->
+  <section class="dark-section section" id="verification">
+    <div class="container">
+      <div class="kicker fade-up" style="--d:.0s">08 — VERIFICATION</div>
+      <h2 class="h2">
+        <span class="reveal-mask"><span>每一个数字，</span></span>
+        <span class="reveal-mask"><span class="muted" style="transition-delay:.12s;display:block;">都可以在仓库里复跑。</span></span>
+      </h2>
+
+      <div class="spec-list">
+        <div class="sp-item" style="--d:.0s; --w:96%">
+          <div class="sp-top"><div class="sp-name">ATS V1 · PASSED TESTS</div><div class="sp-num"><span data-count="2183">0</span><em>PASSED</em></div></div>
+          <p class="sp-desc">agent-contract 319 · agent-supply 544 · agent-sandbox 368 · agent-deal 952（+2 skipped）。纯 Python 标准库，零运行时依赖。</p>
+          <div class="sp-bar"><i></i></div>
+        </div>
+        <div class="sp-item" style="--d:.08s; --w:95%">
+          <div class="sp-top"><div class="sp-name">LINE COVERAGE · 3 REPOS</div><div class="sp-num"><span data-count="97.4" data-decimal="1">0</span><em>% AVG</em></div></div>
+          <p class="sp-desc">agent-contract 97.32% · agent-supply 97.77% · agent-sandbox 97.09%；agent-deal 本轮未重测覆盖率（CI 门禁 95%）。</p>
+          <div class="sp-bar"><i></i></div>
+        </div>
+        <div class="sp-item" style="--d:.16s; --w:88%">
+          <div class="sp-top"><div class="sp-name">OMNI-GUARD · BOUNDED MODEL CHECKING</div><div class="sp-num"><span data-count="92160">0</span><em>POLICY STATES</em></div></div>
+          <p class="sp-desc">11/11 性质成立 · 6/6 变异体被抓 · 审批状态机 11,296 序列 / 45,184 转移 / 8/8 不变量 · 报告内容摘要 533c93f4… · 75 tests · <code>npm run formal</code> 可复跑。</p>
+          <div class="sp-bar"><i></i></div>
+        </div>
+        <div class="sp-item" style="--d:.24s; --w:92%">
+          <div class="sp-top"><div class="sp-name">OMNI-RECEIPT · CONFORMANCE</div><div class="sp-num"><span data-count="130">0</span><em>/ 130</em></div></div>
+          <p class="sp-desc">receipt-v1 80 + checkpoint-v1 50；参考实现与 OpenSSL 路径双跑一致；233 tests · 13 schemas · Evidence Pack v2 真实 fixture · TS × Python 交叉验证 46/46。</p>
+          <div class="sp-bar"><i></i></div>
+        </div>
+        <div class="sp-item" style="--d:.32s; --w:84%">
+          <div class="sp-top"><div class="sp-name">OMNI-EVIDENCE-DEMO · ASSERTIONS</div><div class="sp-num"><span data-count="73">0</span><em>ASSERTIONS</em></div></div>
+          <p class="sp-desc">node demo/run.mjs PASS；6/6 篡改被拒；独立 Python 标准库验证器 92 tests；两实现 v2 46/46、v1 10/10 报告一致。</p>
+          <div class="sp-bar"><i></i></div>
+        </div>
+        <div class="sp-item" style="--d:.4s; --w:78%">
+          <div class="sp-top"><div class="sp-name">OMNI APP · PRODUCT CRAFT</div><div class="sp-num"><span data-count="18">0</span><em>ROUTES · AXE 0</em></div></div>
+          <p class="sp-desc">中英文产品化 · 74 张截图 · 首次可交互 290ms（预算 800ms）· 唤醒 15ms · Windows 11 真机验证；预览版，未签名安装包。</p>
+          <div class="sp-bar"><i></i></div>
+        </div>
+      </div>
+      <p class="spec-note fade-up" style="--d:.1s">以上数字来自各仓库当前实际运行结果，不是基准测试，也不是第三方审计。复跑方式见各仓库 README 与 npm scripts / pytest 命令。</p>
+    </div>
+  </section>
+
+  <!-- ============ 09 诚实 ============ -->
+  <section class="light-section section" id="honest">
+    <div class="container">
+      <div class="kicker fade-up" style="--d:.0s">09 — HONEST BY DESIGN</div>
+      <h2 class="h2">
+        <span class="reveal-mask"><span>诚实，是设计的一部分。</span></span>
+      </h2>
+      <p class="lead fade-up" style="--d:.2s">安全工具最容易做的恶，是让边界看起来比实际更坚固。我们选择把「它做什么」和「它不做什么」写在同一页。</p>
+
+      <div class="honest-grid">
+        <div class="h-card-l no fade-up" style="--d:.0s">
+          <h4>我们不说</h4>
+          <ul>
+            <li>已通过第三方审计 / 行业标准 / 行业认证</li>
+            <li>生产即用，开箱即合规</li>
+            <li>可以防住所有攻击</li>
+            <li>证据链能证明签发者诚实</li>
+            <li>OMNI 已可商业发布 / 已有签名安装包</li>
+          </ul>
+        </div>
+        <div class="h-card-l yes fade-up" style="--d:.08s">
+          <h4>我们说</h4>
+          <ul>
+            <li><b>参考实现 · 有界验证 · 明确边界</b>，每一个数字都能在仓库复跑</li>
+            <li><b>fail-closed</b>：没把握就拒绝，降级必须显式声明</li>
+            <li><b>零运行时依赖</b>，纯标准库 / Node 内置 crypto</li>
+            <li><b>preview</b>：未签名、无自动更新、未对真实在线服务发起调用</li>
+            <li>证据证明的是 pinned keys 下的<b>一致性与独立见证</b>，不是诚实</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="honest-quote fade-up" style="--d:.1s">这不是魔法。<span>这是工程。</span></div>
+      <div class="honest-sub fade-up" style="--d:.16s">NOT MAGIC. ENGINEERING.</div>
+      <div class="honest-marquee" aria-hidden="true">
+        <div class="hm-track">
+          <span>REFERENCE IMPLEMENTATION</span><i>·</i><span>BOUNDED VERIFICATION</span><i>·</i><span>EXPLICIT BOUNDARIES</span><i>·</i><span>REPRODUCIBLE NUMBERS</span><i>·</i><span>ZERO RUNTIME DEPENDENCIES</span><i>·</i><span>EVIDENCE OVER CLAIMS</span><i>·</i>
+          <span>REFERENCE IMPLEMENTATION</span><i>·</i><span>BOUNDED VERIFICATION</span><i>·</i><span>EXPLICIT BOUNDARIES</span><i>·</i><span>REPRODUCIBLE NUMBERS</span><i>·</i><span>ZERO RUNTIME DEPENDENCIES</span><i>·</i><span>EVIDENCE OVER CLAIMS</span><i>·</i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10 CTA / 名片 ============ -->
+  <section class="cta-section" id="cta">
+    <canvas id="creditCanvas" aria-hidden="true"></canvas>
+    <div class="cta-aura" aria-hidden="true"></div>
+    <div class="container cta-container">
+      <div class="kicker fade-up" style="--d:.0s">10 — END CARD · PRESENTED BY AETHER_J</div>
+      <h2 class="cta-title">
+        <span class="reveal-mask"><span>让每一次行动，</span></span>
+        <span class="reveal-mask"><span class="silver" style="transition-delay:.12s;display:block;">都留下可验证的证据。</span></span>
+      </h2>
+      <p class="cta-sub fade-up" style="--d:.2s">OMNI × ATS&nbsp;&nbsp;·&nbsp;&nbsp;OPEN SOURCE&nbsp;&nbsp;·&nbsp;&nbsp;TRUST, ENGINEERED</p>
+
+      <div class="plate" id="plate">
+        <div class="plate-edge" aria-hidden="true"></div>
+        <div class="plate-sheen" aria-hidden="true"></div>
+        <div class="plate-spot" aria-hidden="true"></div>
+        <div class="plate-inner">
+          <div class="plate-eyebrow">PRESENTED BY <i></i> DEVELOPER</div>
+          <div class="plate-name" id="plateName"></div>
+          <svg class="plate-sign" viewBox="0 0 440 44" aria-hidden="true">
+            <path class="sig-line" d="M12 30 C 56 8, 112 38, 162 22 C 196 11, 222 34, 256 24 C 300 11, 342 30, 392 20" />
+            <circle class="sig-dot" cx="398" cy="18" r="3.4" />
+          </svg>
+          <div class="plate-sep"></div>
+          <div class="plate-rows">
+            <div class="plate-row">
+              <span class="pl">抖音号</span>
+              <span class="plate-douyin" id="plateDouyin"></span>
+              <button class="plate-copy" id="copyDouyin" title="复制抖音号">复制</button>
+            </div>
+            <div class="plate-row">
+              <span class="pl">GitHub</span>
+              <a class="plate-github" href="https://github.com/jiangyilun666" target="_blank" rel="noopener">github.com/jiangyilun666 <em>↗</em></a>
+            </div>
+          </div>
+          <div class="plate-foot">ATS V1 · OMNI Preview · 参考实现，未经第三方审计，不是行业标准 · 2026</div>
+        </div>
+      </div>
+
+      <div class="repo-chips fade-up" style="--d:.16s">
+        <a href="https://github.com/jiangyilun666/agent-contract" target="_blank" rel="noopener">agent-contract</a>
+        <a href="https://github.com/jiangyilun666/agent-supply" target="_blank" rel="noopener">agent-supply</a>
+        <a href="https://github.com/jiangyilun666/agent-sandbox" target="_blank" rel="noopener">agent-sandbox</a>
+        <a href="https://github.com/jiangyilun666/agent-deal" target="_blank" rel="noopener">agent-deal</a>
+        <a href="https://github.com/jiangyilun666/omni" target="_blank" rel="noopener">omni</a>
+        <a href="https://github.com/jiangyilun666/omni-guard" target="_blank" rel="noopener">omni-guard</a>
+        <a href="https://github.com/jiangyilun666/omni-receipt" target="_blank" rel="noopener">omni-receipt</a>
+        <a href="https://github.com/jiangyilun666/omni-trust" target="_blank" rel="noopener">omni-trust</a>
+        <a href="https://github.com/jiangyilun666/omni-model-sign" target="_blank" rel="noopener">omni-model-sign</a>
+        <a href="https://github.com/jiangyilun666/omni-connector-contract" target="_blank" rel="noopener">omni-connector-contract</a>
+        <a href="https://github.com/jiangyilun666/omni-evidence-demo" target="_blank" rel="noopener">omni-evidence-demo</a>
+      </div>
+
+      <div class="cta-actions fade-up" style="--d:.22s">
+        <a class="btn-mag solid" href="https://github.com/jiangyilun666" target="_blank" rel="noopener">进入 GitHub</a>
+        <a class="btn-mag ghost" href="#hero" id="backTop">回到开头 ↑</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>OMNI × ATS — Trust, Engineered. Evidence over Claims. · v4</div>
+    <div class="r">
+      <a href="https://github.com/jiangyilun666" target="_blank" rel="noopener">github.com/jiangyilun666</a>
+      <span>© 2026 Aether_J</span>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="to-top" id="toTop" aria-label="回到顶部">
+  <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="tt-bg" cx="22" cy="22" r="19"/><circle class="tt-fg" id="toTopRing" cx="22" cy="22" r="19"/></svg>
+  <span>↑</span>
+</button>
+<div class="cursor" id="cursor" aria-hidden="true"><i class="cur-ring"></i><i class="cur-dot"></i></div>
+<script src="app.js"></script>
+</body>
+</html>
