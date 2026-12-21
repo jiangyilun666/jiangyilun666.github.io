@@ -1,5 +1,8 @@
 # OMNI × ATS — Trust, Engineered. (v5 · 开源透明档案)
 
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/jiangyilun666.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/jiangyilun666.github.io)
+
+
 为 Aether_J 的开源信任基础设施 **ATS V1** 与 **OMNI（Preview）** 制作的电影级宣传前端 + **v5 开源透明档案**。
 零构建、零第三方依赖、可离线直接打开：**初始页（Gate）→ 7.2 秒电影片头 → 10 章主叙事（含 OMNI 虚拟体验）→ CHAPTER II · BUILD IN PUBLIC（20 个新区块）→ 电影级结尾名片**。
 
