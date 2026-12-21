@@ -1,0 +1,3 @@
+# security scan output / toolchain
+security/out/
+security/.tools/
