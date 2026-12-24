@@ -211,6 +211,11 @@ window.AETHER_V5 = {
   /* ---------- 开发日志（#devlog） ---------- */
   devlog: [
     {
+      id: 'dev-afdian-open', date: '2026-12-24', title: '爱发电赞助通道开通：支持真实测试，不买结论', tags: ['本站', '赞助', '透明'],
+      summary: '爱发电创作者认证通过，支持与赞助区从占位切到真实入口：可「直接跳转」或「手机扫码」，并提供完整《赞助免责声明》。赞助为虚拟性质自愿支持，无实物交付；不把安全能力放进付费墙，不因赞助改结论，也不承诺路线图日期或 SLA。资金用途与透明月报继续写在支持区与 Devlog。',
+      links: [{ label: '支持与赞助 · 直接跳转 / 扫码', href: '#support' }, { label: '赞助免责声明', href: 'sponsor-disclaimer.html' }]
+    },
+    {
       id: 'dev-real-mcp', date: '2026-12-20', title: '接上真实 MCP 客户端：README 里没写够的「第一个坑」', tags: ['TrustGate', '真实客户端', '文档'],
       summary: '用官方 @modelcontextprotocol/server-filesystem 实测时发现：demo 策略的工具名是合成的 filesystem.read，真实 server 是 read_file / write_file / …，在 exposeOnlyListed 下名字对不上会全部 fail-closed。当天补上真实工具策略模板 + 真实 3 调用实测（Node / Python 3/3），并把「接真实 server 的核心是写策略」写到 README 最显眼处。',
       links: [{ label: '真实实测与复跑', href: '#reverify' }, { label: 'TrustGate 仓库 ↗', href: 'https://github.com/jiangyilun666/trustgate' }]
@@ -248,6 +253,15 @@ window.AETHER_V5 = {
 
   /* ---------- 更新日志（#changelog） ---------- */
   changelog: [
+    {
+      id: 'site-sponsor-afdian', cat: '本站', product: '宣传站 aetherj.xin', version: 'v5.0.1', date: '2026-12-24',
+      summary: '支持与赞助区接入真实爱发电入口：直接跳转 + 手机扫码双入口，完整免责声明（弹窗 + 独立页）。',
+      added: ['爱发电赞助入口（直接跳转 / 手机扫码）与二维码资产', '《赞助免责声明》弹窗与独立页 sponsor-disclaimer.html（7 节：自愿赞助与虚拟性质、开源关系、虚拟回馈、透明承诺边界、第三方平台、理性支持与未成年人、更新说明）', '支持区高对比玻璃面板、模式切换、扫码线动效；全部尊重 prefers-reduced-motion', 'Devlog / Roadmap / FAQ / 导航 / 联系区同步为「已开通」，并移除「申请中」占位文案'],
+      fixed: ['移除「通道申请中」「暂未开通」占位；不再引导邮件作为开通前渠道'],
+      removed: ['旧赞助占位块（#afdian-slot 保留 id 与 data-sponsor 兼容，状态改为 live）'],
+      note: '赞助不改变任何开源许可、安全结论或审计状态；本次只涉及宣传站页面与文档。',
+      links: [{ label: '支持与赞助', href: '#support' }, { label: '赞助免责声明', href: 'sponsor-disclaimer.html' }]
+    },
     {
       id: 'site-v5', cat: '本站', product: '宣传站 aetherj.xin', version: 'v5.0.0', date: '2026-12-20',
       summary: '透明档案第二幕：20 个新区域（数据墙 / 复验面板 / 项目矩阵 / Devlog / Changelog / Roadmap / 架构图 / 对比 / 场景 / 上手 / 威胁模型 / 术语表 / FAQ / 联系 / 支持 / 贡献 + 4 个 ACT 开场）。',
@@ -341,7 +355,7 @@ window.AETHER_V5 = {
       { title: '审批 UI / WebAuthn / 硬件签名器', note: '现在审批靠 CLI + 密钥文件；生产体验需要更安全的签名器', area: 'TrustGate' },
       { title: '限流、配额、多租户、策略热加载', note: 'v0.1 一个 gateway 进程 = 一个会话；策略启动时读取一次', area: 'TrustGate' },
       { title: '第三方审计准备', note: '整理威胁模型、测试证据、文档；是否真正审计取决于预算与外部团队（未承诺）', area: '安全' },
-      { title: '赞助透明月报 & 社区维护', note: '爱发电创作者申请中（1–2 天）；开通后公开「赞助花在哪」；当前通道暂关', area: '社区' },
+      { title: '赞助透明月报 & 社区维护', note: '爱发电已开通（直接跳转 / 手机扫码）；赞助用途、月报与账单公开按支持区说明持续更新', area: '社区' },
       { title: '更多自动化复验', note: '把每条 claim 接进 CI artifact / 一键复验；让「点此复验」更接近「点一下就出结果」', area: '本站' }
     ],
     note: '计划不是承诺；没有日期；任何变化都会写进 Devlog。已完成的项都能在 #reverify 找到复验入口。'
@@ -371,7 +385,7 @@ window.AETHER_V5 = {
     },
     {
       q: '项目会不会停更？怎么持续？',
-      a: '用公开节奏约束自己：<a href="#devlog">Devlog</a> 尽量每周、至少每两周一条（<b>没有进展也会写「没有进展」</b>）；<a href="#changelog">Changelog</a> 随版本；<a href="#roadmap">Roadmap</a> 公开计划但不写日期承诺。支持方式见 <a href="#support">#support</a>：自动赞助通道目前暂停（爱发电创作者申请中，约 1–2 天），现在可以先用、复验、反馈或邮件联系；<b>不会把安全能力放进付费墙</b>，也不承诺 SLA。'
+      a: '用公开节奏约束自己：<a href="#devlog">Devlog</a> 尽量每周、至少每两周一条（<b>没有进展也会写「没有进展」</b>）；<a href="#changelog">Changelog</a> 随版本；<a href="#roadmap">Roadmap</a> 公开计划但不写日期承诺。支持方式见 <a href="#support">#support</a>：爱发电已开通（直接跳转或手机扫码）；你也可以先用、复验、反馈或邮件联系；<b>不会把安全能力放进付费墙</b>，也不承诺 SLA。'
     },
     {
       q: '到底是 2,182 还是 2,183？',

@@ -410,6 +410,66 @@
     });
   }
 
+
+  /* ============================================================
+     SPONSOR — jump / QR choice + legal dialog
+     ============================================================ */
+  function initSponsor() {
+    var root = $('[data-sponsor="afdian"]'); if (!root) return;
+    var tabs = $$('[data-sponsor-mode]', root);
+    var panels = $$('[data-sponsor-panel]', root);
+    var arts = $$('[data-sponsor-art]', root);
+    if (!tabs.length) return;
+
+    function setMode(mode, focus) {
+      if (mode !== 'jump' && mode !== 'qr') mode = 'jump';
+      root.setAttribute('data-mode', mode);
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-sponsor-mode') === mode;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach(function (p) {
+        var on = p.getAttribute('data-sponsor-panel') === mode;
+        p.classList.toggle('is-active', on);
+        p.hidden = !on;
+      });
+      arts.forEach(function (a) {
+        var on = a.getAttribute('data-sponsor-art') === mode;
+        a.classList.toggle('is-active', on);
+        a.hidden = !on;
+      });
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { setMode(t.getAttribute('data-sponsor-mode'), false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'Home' && k !== 'End') return;
+        e.preventDefault();
+        var idx = k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        setMode(tabs[idx].getAttribute('data-sponsor-mode'), true);
+      });
+    });
+    setMode(root.getAttribute('data-mode') || 'jump', false);
+
+    // Legal: inline dialog when supported, otherwise follow the link to the standalone page.
+    var dialog = $('#sponsorLegal');
+    if (dialog && typeof dialog.showModal === 'function') {
+      $$('[data-legal-open]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (dialog.open) { dialog.close(); return; }
+          dialog.showModal();
+        });
+      });
+      $$('[data-legal-close]', dialog).forEach(function (b) { b.addEventListener('click', function () { dialog.close(); }); });
+      dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    }
+  }
+
   /* ============================================================
      COPY
      ============================================================ */
@@ -626,6 +686,7 @@
     initAccordions($('#faqList'));
     initTabs();
     initCopy();
+    initSponsor();
     initMega();
     initToc();
     initScroll();

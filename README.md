@@ -27,15 +27,16 @@
 | **ACT I · 证据与数字** | ⑩ `#build` 开场 · ⑪ `#numbers` 数据墙 · ⑫ `#reverify` 数据复验面板（「点此复验」→ GitHub Actions / 复跑命令 / 终端记录值） · ⑬ `#projects` 项目矩阵（14 个仓库） |
 | **ACT II · 进程透明** | ⑭ `#act-build` 开场 · ⑮ `#devlog` 开发日志（6 条真实记录、RSS、邮件订阅） · ⑯ `#changelog` 更新日志（7 张版本卡；Added / Fixed / Removed，含「删掉假实现」） · ⑰ `#roadmap` 路线图（✅ 已完成 / 🔄 进行中 / ⬜ 计划中） |
 | **ACT III · 使用与判断** | ⑱ `#act-how` 开场 · ⑲ `#architecture` 架构图（10 个可点节点） · ⑳ `#compare` 诚实对比 + 何时不该用我们 · ㉑ `#use-cases` 谁该用 · ㉒ `#quickstart` 五分钟上手（4 tabs，可复制） · ㉓ `#security-model` 威胁模型（7 条） |
-| **ACT IV · 社区与支持** | ㉔ `#act-community` 开场 · ㉕ `#glossary` 术语表（13 词） · ㉖ `#faq` FAQ（8 问） · ㉗ `#contact` 联系与反馈（公开邮箱 `3688079239@qq.com`） · ㉘ `#support` 支持与赞助（爱发电占位，申请中） · ㉙ `#contributing` 参与 / 许可 / 安全披露 |
+| **ACT IV · 社区与支持** | ㉔ `#act-community` 开场 · ㉕ `#glossary` 术语表（13 词） · ㉖ `#faq` FAQ（8 问） · ㉗ `#contact` 联系与反馈（公开邮箱 `3688079239@qq.com`） · ㉘ `#support` 支持与赞助（爱发电已开通：直接跳转 / 手机扫码 + 完整免责声明弹窗 / [`sponsor-disclaimer.html`](sponsor-disclaimer.html)） · ㉙ `#contributing` 参与 / 许可 / 安全披露 |
 
 - **数据驱动**：`site-data.js` 是唯一内容源（Devlog / Changelog / Roadmap / 复验 claims / 项目矩阵 / FAQ / 术语表 / 架构节点 / 目录）；`site-v5.js` 渲染并接管交互；`v5.css` 负责第二幕样式。**以后写日志只改 `site-data.js`**。
 - **导航**：桌面端 = 5 个核心入口 + 「透明 ▾」Mega Menu（四列）；≤820px = 「目录」全屏 TOC（6 组 30 项）；右侧 11 点 → **15 点章节轨**（旧 10 章 + 4 个 ACT + End），hover 显示标题；`app.js` 改为 anchor 委托 + `window.__omniJump`，并对懒加载图片造成的落点偏移做二次校正。
-- **动效**：数字 count-up、遮罩标题 reveal、卡片 hover、时间线进度、章节轨/ToC 高亮、终端逐字（可跳过）、Tabs / 手风琴 / 筛选；全部 `transform/opacity`，无新 WebGL、无第三方库；`prefers-reduced-motion` 下全部退化。
-- **订阅**：`feed.xml`（RSS 2.0，Devlog + Changelog，13 条）+ 邮件订阅入口；**无后端、不收集邮箱**。
-- **日期 / 数字口径**：数据截至 **2026-12-20**；ATS **2,183** tests（319 + 544 + 368 + 952；另有 2 skipped；第三方建议中的 2,182 未找到出处，本页按 2,183 并注明口径）；下一次 Devlog 不晚于 **2027-01-03**。复验面板对每条记录都标「README / CI 记录值」或「本机实测输出」。
-- **联系 / 赞助**：邮箱 `3688079239@qq.com` 公开；**赞助通道暂未开通**（爱发电创作者申请中，预计 1–2 天）——`#support` 用虚线占位（`#afdian-slot`, `data-sponsor="afdian"`），开通后替换为真实链接 / 二维码并在 Devlog 说明。**没有放任何假的赞助链接或按钮。**
-- **验证**：`node --check app.js site-v5.js site-data.js`；`node tools/build-feed.mjs`；本地 `python -m http.server` + Playwright（1440×900 / 1024×768 / 390×844）；截图见 `screenshots/`（`d-v5-*` / `t-v5-*` / `m-v5-*`）。
+- **动效**：数字 count-up、遮罩标题 reveal、卡片 hover、时间线进度、章节轨/ToC 高亮、终端逐字（可跳过）、Tabs / 手风琴 / 筛选、支持区的模式切换滑块 / 扫码线 / 渐变 sheen / 弹窗入场；除扫码线 `top` 外均为 `transform/opacity`，无新 WebGL、无第三方库；`prefers-reduced-motion` 下全部退化。
+- **订阅**：`feed.xml`（RSS 2.0，Devlog + Changelog，15 条）+ 邮件订阅入口；**无后端、不收集邮箱**。
+- **日期 / 数字口径**：产品数据截至 **2026-12-20**，赞助页/Devlog 更新于 **2026-12-24**；ATS **2,183** tests（319 + 544 + 368 + 952；另有 2 skipped；第三方建议中的 2,182 未找到出处，本页按 2,183 并注明口径）；下一次 Devlog 不晚于 **2027-01-03**。复验面板对每条记录都标「README / CI 记录值」或「本机实测输出」。
+- **联系 / 赞助**：邮箱 `3688079239@qq.com` 公开；**爱发电赞助通道已开通**（2026-12-24 认证通过）：`#support` 提供**直接跳转**（`https://afdian.com/a/aetherj666?utm_source=copylink&utm_medium=link`）与**手机扫码**（`assets/afdian-qr.png`，从爱发电卡片裁剪并校验可解码）两种入口；完整《赞助免责声明》在弹窗（`<dialog id="sponsorLegal">`）与独立页 [`sponsor-disclaimer.html`](sponsor-disclaimer.html) 同步；`#afdian-slot` 保留 `data-sponsor="afdian"` `data-state="live"`。赞助是虚拟性质自愿支持：无实物交付、不购买授权、不承诺 SLA、不因赞助改结论或开放付费墙；支付/订阅/退款由爱发电按其规则处理。
+- **赞助区文件**：`index.html#support`（`#afdian-slot`, `data-sponsor="afdian"`, `data-state="live"`）+ `sponsor.css` + `site-v5.js` 的 `initSponsor`（模式切换 / 键盘导航 / 弹窗 / 背景点击关闭）+ `assets/afdian-qr.png`（560×547，45 KB，从爱发电卡片裁剪）+ `sponsor-disclaimer.html`（与弹窗同一套 7 节条款）。`#support` 下方保留「钱花在哪 / 承诺 / 现在就能帮的 3 件事」。
+- **验证**：`node --check app.js site-v5.js site-data.js`；`node tools/build-feed.mjs`；本地 `python -m http.server` + Playwright（1440×1080 / 1024×768 / 390×844）；截图见 `screenshots/`（`d-v5-*` / `t-v5-*` / `m-v5-*`，本次含 `*-sponsor-jump/qr/legal` 与 `d-v5-sponsor-page`）；已实测直接链接 / 二维码可解码 / 复制 / 键盘切换 / ESC 与背景点击 / 独立页无横向溢出 / `prefers-reduced-motion`。
 
 ---
 
@@ -151,7 +152,7 @@ python -m http.server 8080   # http://localhost:8080
 | --- | --- | --- |
 | **写 Devlog / Changelog / Roadmap** | 改 `site-data.js` → 可选 `node tools/build-feed.mjs` 重新生成 `feed.xml` → push | 约 1 分钟 |
 | **加一条「数据复验」** | 在 `site-data.js` 的 `claims[]` 加一条（数字 / 口径 / 命令 / GitHub Actions 链接 / 记录值）→ push | 约 1 分钟 |
-| **开通爱发电赞助** | 把 `#support` 里的 `#afdian-slot` 占位换成真实链接 / 二维码，状态改为已开通；在 Devlog 写一条 | 约 1 分钟 |
+| **维护爱发电赞助** | 已开通：直接跳转 + 扫码双入口在 `index.html#support`；二维码在 `assets/afdian-qr.png`；免责声明同时写在弹窗与 `sponsor-disclaimer.html`（两处需同步）；改动后在 Devlog 写一条 | 约 2 分钟 |
 | **更新下一期 Devlog 日期** | 改 `site-data.js` 的 `nextDevlog`（当前 2027-01-03） | 几秒 |
 | 改文案 / 数字 / 链接 | 在 GitHub 网页打开 `index.html`（或 `README.md`）→ 铅笔图标 → 改 → **Commit changes** | 约 1 分钟上线 |
 | 改样式 / 交互 / 内容结构 | 本地改 `index.html` / `style.css` / `app.js` → 双击 `index.html` 预览 → `git add -A && git commit -m "..." && git push` | 约 1 分钟上线 |
@@ -215,9 +216,9 @@ python -m http.server 8080   # http://localhost:8080
 - ATS V1 四个组件均为参考实现，未经第三方审计；agent-deal 覆盖率本轮未重测。
 - 证据链：一致性 ≠ 签发者诚实；TSA 为 pinned key 测试 TSA（不做 X.509 链/CRL 校验）；多签是 m-of-n 而非 FROST；无 gossip / 公共透明日志。
 - 页面没有虚构客户、融资、认证、用户量或生产使用数据；`agent-ada`、`alice@example.com`、`a91f…4c2e`、`c03e…9f11` 等为说明性示例。
-- **v5 的 Devlog / Changelog / Roadmap 是手写维护**：截至 2026-12-20 共 6 条 Devlog；更新节奏是承诺，不是自动生成；若停更，日志会显示停滞——这正是公开日志的意义。
+- **v5 的 Devlog / Changelog / Roadmap 是手写维护**：截至 2026-12-24 共 7 条 Devlog；更新节奏是承诺，不是自动生成；若停更，日志会显示停滞——这正是公开日志的意义。
 - **v5 的复验面板不在浏览器里跑测试**：它打开真实 GitHub Actions / 结果文件，或给出可复制命令；终端输出明确标注「README / CI 记录值」或「本机实测输出」；数字口径以页面标注为准（2,183；2 skipped；agent-deal 覆盖率未重测）。
-- **支持 / 赞助占位**：爱发电创作者申请中，通道暂未开通；`#afdian-slot` 是占位，不是付款入口；开通前请勿通过非本页公布的渠道付款。
+- **支持 / 赞助**：爱发电已开通（`https://afdian.com/a/aetherj666`）。赞助为虚拟性质自愿支持、无实物交付；不构成商品买卖/商业服务采购/投资建议/金融产品/股权或收益承诺；不购买软件授权，不构成定制开发、商业托管、SLA 或必然技术支持；不改变开源许可、安全结论与审计状态；不承诺路线图日期。支付、订阅、扣款、退款、隐私与账号服务由爱发电平台按其规则处理；未成年人须经监护人知情并同意。完整条款见 `sponsor-disclaimer.html` 与弹窗。二维码取自创作者提供的爱发电卡片，已校验可解码；如扫码异常请用直接跳转入口。
 - **架构图是职责图，不是部署拓扑**；各仓库可单独采用。
 - v5 的 FAQ 许可说明：Apache-2.0 / MIT；可商用（按许可证），但全部参考实现、未经第三方审计，不提供担保 / 合规认证。
 

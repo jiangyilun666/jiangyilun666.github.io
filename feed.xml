@@ -6,8 +6,28 @@
   <atom:link href="https://aetherj.xin/feed.xml" rel="self" type="application/rss+xml" />
   <description>ATS V1 / OMNI / TrustGate / 证据链：开发日志与更新日志。还在做，就写下来；每个数字都能点开复验。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Sun, 20 Dec 2026 04:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 04:00:00 GMT</lastBuildDate>
   <generator>tools/build-feed.mjs</generator>
+  <item>
+    <title>[Devlog] 爱发电赞助通道开通：支持真实测试，不买结论</title>
+    <link>https://aetherj.xin/#devlog</link>
+    <guid isPermaLink="false">aetherj.xin/devlog/dev-afdian-open</guid>
+    <pubDate>Thu, 24 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Devlog</category>
+    <category>本站</category>
+    <category>赞助</category>
+    <category>透明</category>
+    <description>爱发电创作者认证通过，支持与赞助区从占位切到真实入口：可「直接跳转」或「手机扫码」，并提供完整《赞助免责声明》。赞助为虚拟性质自愿支持，无实物交付；不把安全能力放进付费墙，不因赞助改结论，也不承诺路线图日期或 SLA。资金用途与透明月报继续写在支持区与 Devlog。</description>
+  </item>
+  <item>
+    <title>[Changelog] 宣传站 aetherj.xin v5.0.1</title>
+    <link>https://aetherj.xin/#changelog</link>
+    <guid isPermaLink="false">aetherj.xin/changelog/site-sponsor-afdian</guid>
+    <pubDate>Thu, 24 Dec 2026 04:00:00 GMT</pubDate>
+    <category>Changelog</category>
+    <category>本站</category>
+    <description>支持与赞助区接入真实爱发电入口：直接跳转 + 手机扫码双入口，完整免责声明（弹窗 + 独立页）。 — Added: 爱发电赞助入口（直接跳转 / 手机扫码）与二维码资产；《赞助免责声明》弹窗与独立页 sponsor-disclaimer.html（7 节：自愿赞助与虚拟性质、开源关系、虚拟回馈、透明承诺边界、第三方平台、理性支持与未成年人、更新说明）；支持区高对比玻璃面板、模式切换、扫码线动效；全部尊重 prefers-reduced-motion；Devlog / Roadmap / FAQ / 导航 / 联系区同步为「已开通」，并移除「申请中」占位文案 — Fixed: 移除「通道申请中」「暂未开通」占位；不再引导邮件作为开通前渠道 — Removed: 旧赞助占位块（#afdian-slot 保留 id 与 data-sponsor 兼容，状态改为 live）</description>
+  </item>
   <item>
     <title>[Devlog] 接上真实 MCP 客户端：README 里没写够的「第一个坑」</title>
     <link>https://aetherj.xin/#devlog</link>
